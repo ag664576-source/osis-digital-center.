@@ -1,0 +1,2921 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OSIS Digital Center</title>
+
+<style>
+:root {
+  --green:#176b3a;
+  --dark:#104b2b;
+  --light:#eaf5ed;
+  --yellow:#f5cf43;
+  --white:#fff;
+  --text:#203329;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f2f6f2;
+  color:var(--text);
+}
+header {
+  background:var(--green);
+  color:white;
+  padding:15px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.logo {
+  width:76px;
+  height:76px;
+  flex-shrink:0;
+  background:white;
+  border:2px solid white;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:5px;
+}
+.logo img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center;
+}
+.logo-fallback {
+  color:var(--green);
+  font-weight:bold;
+  font-size:11px;
+  text-align:center;
+}
+header h2 {margin:0 0 5px;font-size:19px}
+header small {color:#e3f1e5}
+main {padding:16px;max-width:1100px;margin:auto}
+.card {
+  background:white;
+  padding:17px;
+  border-radius:13px;
+  margin-bottom:15px;
+  box-shadow:0 2px 9px #0000000b;
+}
+h2,h3 {color:var(--dark)}
+button,.btn {
+  border:0;
+  border-radius:8px;
+  background:var(--green);
+  color:white;
+  padding:11px 15px;
+  cursor:pointer;
+  font-weight:bold;
+  margin:3px;
+}
+button:hover {background:var(--dark)}
+button:disabled {opacity:.5;cursor:not-allowed}
+input,select,textarea {
+  width:100%;
+  padding:11px;
+  margin:6px 0 12px;
+  border:1px solid #cbd8ce;
+  border-radius:8px;
+  font:inherit;
+  background:white;
+}
+textarea {min-height:90px;resize:vertical}
+.piket-name-picker{position:relative;margin:6px 0 12px}
+.piket-name-picker input{margin:0}
+.piket-name-search-wrap{position:relative}
+.piket-name-chips{display:flex;flex-wrap:wrap;gap:7px;margin:5px 0 8px}
+.piket-name-chip{display:inline-flex;align-items:center;gap:7px;background:#eaf5ed;border:1px solid #c9dfce;color:#145b32;border-radius:18px;padding:6px 10px;font-size:13px}
+.piket-name-chip button{margin:0;padding:1px 5px;border-radius:50%;background:#d6e9da;color:#145b32;font-size:15px;line-height:1.2}
+.piket-name-suggestions{position:absolute;left:0;right:0;top:calc(100% + 3px);z-index:20;background:#fff;border:1px solid #d5e1d7;border-radius:10px;box-shadow:0 5px 16px #0002;max-height:190px;overflow-y:auto}
+.piket-name-suggestions button{display:block;width:100%;text-align:left;margin:0;border-radius:0;background:#fff;color:#203329;padding:11px 13px;border-bottom:1px solid #edf1ed;font-weight:normal}
+.piket-name-suggestions button:last-child{border-bottom:0}
+.piket-name-suggestions button:hover{background:#eaf5ed;color:#145b32}
+label {font-weight:bold;font-size:13px}
+nav {
+  display:flex;
+  gap:5px;
+  overflow-x:auto;
+  padding:10px;
+  background:#fff;
+  position:sticky;
+  top:0;
+  z-index:2;
+}
+nav button {white-space:nowrap;font-size:12px}
+.hidden {display:none !important}
+.stats {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+.stat {
+  background:var(--light);
+  padding:15px;
+  border-radius:10px;
+}
+.stat strong {
+  font-size:21px;
+  display:block;
+  color:var(--green);
+  overflow-wrap:anywhere;
+}
+.structure {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+}
+.node {
+  border:2px solid #b6d5bd;
+  background:#f3faf4;
+  border-radius:10px;
+  padding:12px;
+  text-align:center;
+  width:min(100%,300px);
+}
+.node strong {display:block;color:var(--green)}
+.node small {color:#63766a}
+.children {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  width:100%;
+}
+.children .node {width:100%;font-size:13px}
+.item {
+  border:1px solid #e1e9e2;
+  padding:12px;
+  border-radius:9px;
+  margin:8px 0;
+  overflow-wrap:anywhere;
+}
+.item strong {color:var(--green)}
+.actions {display:flex;flex-wrap:wrap;gap:5px}
+.danger {background:#b83232}
+.muted {color:#66756b;font-size:13px}
+.yellow-line {height:4px;background:var(--yellow)}
+
+/* Tampilan khusus menu Proker */
+.proker-date-toggle{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0;padding:12px;border:1px solid #dce8df;border-radius:12px;background:#f5faf6}
+.proker-date-toggle>label:first-child{margin:0;font-weight:600}
+.proker-date-toggle small{width:100%;color:#66756b}
+.proker-switch{position:relative;display:inline-block;width:48px;height:27px;margin:0!important}
+.proker-switch input{opacity:0;width:0;height:0}
+.proker-switch span{position:absolute;inset:0;background:#aab5ac;border-radius:30px;transition:.2s;cursor:pointer}
+.proker-switch span:before{content:"";position:absolute;width:21px;height:21px;left:3px;top:3px;background:white;border-radius:50%;transition:.2s}
+.proker-switch input:checked+span{background:#176b43}
+.proker-switch input:checked+span:before{transform:translateX(21px)}
+.proker-division{border:1px solid #dfe9e1;border-radius:14px;padding:14px;margin:14px 0;background:#fbfefb}
+.proker-division-head{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #e1e9e2;padding-bottom:9px;margin-bottom:10px}
+.proker-division-head h3{margin:0;color:var(--green)}
+.proker-division-head span{font-size:12px;color:#66756b;background:#edf5ef;padding:5px 9px;border-radius:20px;white-space:nowrap}
+.proker-division>.danger{margin-top:8px}
+.proker-hidden{margin-top:18px;padding:12px;border:1px dashed #cbd8ce;border-radius:12px}
+.proker-hidden-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #e5ece6}
+.proker-hidden-row button{padding:7px 10px;font-size:12px}
+.proker-view-btn{margin-top:10px;width:100%}
+.proker-detail{border:1px solid #dfe9e1;border-radius:14px;padding:15px;margin:12px 0;background:#fbfefb}
+.proker-detail h3{margin:0 0 12px;color:var(--green)}
+.proker-detail p{margin:8px 0;line-height:1.5}
+.proker-detail .proker-field{padding:8px 0;border-bottom:1px solid #e6eee7}
+.proker-detail .proker-field:last-child{border-bottom:0}
+.proker-countdown{margin-top:12px;padding:11px;border-radius:10px;background:#edf6ef;color:#176b43;font-weight:600}
+.proker-add-division{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin:12px 0;padding:12px;border:1px solid #dce8df;border-radius:12px;background:#f5faf6}
+.proker-add-division>div{flex:1;min-width:180px}
+.proker-add-division label{display:block}
+.proker-add-division input{width:100%}
+
+.agenda-item p{margin:7px 0;line-height:1.45}.agenda-item strong{font-size:17px}footer {text-align:center;padding:20px;color:#748078}
+a {color:var(--green);font-weight:bold}
+@media(min-width:650px) {
+  .stats {grid-template-columns:repeat(4,1fr)}
+  .children {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+
+/* Penyempurnaan khusus Dashboard */
+.dashboard-card,.dashboard-info-card{padding:20px;border-radius:18px}
+.dashboard-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.dashboard-heading h2{margin:5px 0 0;font-size:clamp(23px,6vw,30px)}
+.dashboard-eyebrow{font-size:10px;letter-spacing:1.1px;font-weight:700;color:#6d8b76}
+.dashboard-mark{display:grid;place-items:center;width:44px;height:44px;flex:0 0 44px;border-radius:14px;background:#eaf5ed;font-size:23px}
+.dashboard-welcome{font-size:clamp(16px,4.5vw,19px);margin:12px 0 7px}
+.dashboard-description{line-height:1.5;margin:0 0 18px}
+.dashboard-stats{gap:10px}
+.dashboard-stats .stat{min-width:0;padding:13px;border:1px solid #e5efe7;background:linear-gradient(145deg,#f0f8f1,#e8f3eb);border-radius:14px;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.dashboard-stat-icon{font-size:18px;line-height:1.2}
+.dashboard-stats .stat strong{font-size:clamp(19px,5vw,25px);line-height:1.2;overflow-wrap:normal;word-break:normal}
+.dashboard-stats .stat strong.dashboard-money{font-size:clamp(13px,3.7vw,20px);letter-spacing:-.45px;white-space:nowrap;max-width:100%}
+.dashboard-stat-label{font-size:13px;color:#34483b}
+.dashboard-info-card h2{margin-top:0}
+.dashboard-info-card>p{line-height:1.5}
+.dashboard-info-note{margin-top:14px;padding:12px;border-radius:12px;background:#eef7f0;color:#286341;font-size:13px;line-height:1.5}
+
+/* ADMIN LOGIN MODAL */
+.admin-overlay {
+  position:fixed; inset:0; z-index:9999;
+  display:none; align-items:center; justify-content:center;
+  padding:20px; background:rgba(8,25,16,.62);
+  backdrop-filter:blur(5px);
+}
+.admin-overlay.show {display:flex}
+.admin-dialog {
+  width:min(100%,390px); background:#fff; color:#173d2a;
+  border-radius:22px; padding:26px 22px 22px;
+  box-shadow:0 24px 70px rgba(0,0,0,.28);
+  border:1px solid rgba(23,107,58,.12);
+  animation:adminPop .18s ease-out;
+}
+@keyframes adminPop {
+  from {opacity:0; transform:translateY(10px) scale(.98)}
+  to {opacity:1; transform:translateY(0) scale(1)}
+}
+.admin-dialog-head {display:flex;align-items:center;gap:13px;margin-bottom:18px}
+.admin-shield {
+  width:48px;height:48px;display:grid;place-items:center;
+  border-radius:15px;background:#e8f4eb;color:#176b3a;font-size:23px;
+}
+.admin-dialog h2 {margin:0;color:#176b3a;font-size:22px}
+.admin-dialog p {margin:5px 0 0;color:#66756b;font-size:13px}
+.admin-input-wrap {position:relative;margin:10px 0 5px}
+.admin-input-wrap input {
+  width:100%;box-sizing:border-box;padding:14px 54px 14px 14px;
+  border:1px solid #cbd9ce;border-radius:12px;font-size:17px;
+  letter-spacing:1px;background:#fbfdfb;color:#173d2a;
+}
+.admin-input-wrap input:focus {outline:2px solid #8dbb9a;border-color:#176b3a}
+.admin-eye {
+  position:absolute;right:6px;top:6px;padding:8px 10px!important;
+  background:#e8f4eb!important;color:#176b3a!important;
+  border-radius:9px!important;font-size:12px!important;
+}
+.admin-error {min-height:18px;color:#b83232;font-size:13px;margin:8px 0}
+.admin-actions {display:flex;gap:9px;margin-top:14px}
+.admin-actions button {flex:1;margin:0;border-radius:12px;padding:13px}
+.admin-cancel {background:#edf1ee!important;color:#355343!important}
+.admin-submit {background:#176b3a!important;color:white!important}
+.admin-lock-note {margin-top:16px!important;text-align:center;font-size:11px!important;color:#829087!important}
+
+
+/* TAMPILAN STRUKTUR ORGANISASI */
+.structure-board {display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.structure-row {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.structure-row.single {grid-template-columns:1fr}
+.structure-tile {border:2px solid #b6d5bd;background:#f3faf4;border-radius:13px;padding:15px 9px;text-align:center;min-width:0}
+.structure-tile strong {display:block;color:var(--green);font-size:15px;margin-bottom:4px}
+.structure-tile span {display:block;color:#63766a;font-size:13px;overflow-wrap:anywhere}
+.structure-tile.empty span {color:#89968d}
+.division-members {margin-top:7px;text-align:left;color:#63766a;font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+.division-member {padding:1px 0}
+.division-member span {display:inline;color:#63766a;font-size:inherit}
+.finance-section {border-top:1px solid #aeb8b0;padding-top:14px;margin-top:16px}
+.finance-accordion{border-top:1px solid #aeb8b0;margin-top:16px;padding-top:14px}
+.finance-accordion summary{display:block;list-style:none;cursor:pointer;color:#145b32;font-size:21px;font-weight:600;padding:4px 0 12px;user-select:none}
+.finance-accordion summary::-webkit-details-marker{display:none}\n
+.finance-accordion-trigger{display:block;width:100%;text-align:left;list-style:none;cursor:pointer;color:#145b32;font-size:21px;font-weight:600;padding:4px 0 12px;user-select:none;border:0;background:transparent;box-shadow:none;text-decoration:underline;text-underline-offset:4px}
+
+.finance-accordion summary:after{content:"＋";float:right;font-size:20px;color:#176b43}
+.finance-accordion[open] summary:after{content:"−"}
+.finance-photo {max-width:100%;max-height:220px;object-fit:contain;border:1px solid #dce5dd;border-radius:9px;margin-top:8px;display:block}
+.cash-paid {border-left:4px solid #23834b;padding:8px 10px;margin:7px 0;background:#f1f8f2;border-radius:6px}
+.cash-unpaid {border-left:4px solid #bd3939;padding:8px 10px;margin:7px 0;background:#fff4f4;border-radius:6px}
+.cash-partial {border-left:4px solid #e39a16;padding:8px 10px;margin:7px 0;background:#fff8e9;border-radius:6px}
+@media(max-width:380px){.structure-tile{padding:12px 6px}.structure-tile strong{font-size:13px}}
+
+
+/* UI MODERN: lembut, tidak memakai dialog browser bawaan */
+body{background:linear-gradient(135deg,#edf6ef 0%,#f7faf7 55%,#e7f2e9 100%)}
+.card{background:linear-gradient(145deg,#ffffff 0%,#f7fcf8 100%);border:1px solid #dcebe0;border-radius:20px;box-shadow:0 8px 24px rgba(25,83,48,.08);padding:20px}
+.item{background:#f8fcf9;border:1px solid #dcebe0;border-radius:14px;padding:14px}
+input,select,textarea{border:1px solid #c9ddce;border-radius:12px;background:#fbfefb;padding:13px}
+button,.btn{border-radius:12px;box-shadow:0 3px 8px rgba(23,107,58,.12);padding:12px 16px}
+button.danger{background:#b83232}
+.structure-board{gap:13px}
+.structure-tile{background:linear-gradient(145deg,#f5fbf6,#eaf5ed);border:2px solid #b8d8c1;border-radius:20px;padding:18px 12px;box-shadow:0 4px 12px rgba(23,107,58,.06)}
+.structure-tile strong{font-size:17px;margin-bottom:8px}
+.structure-tile span{font-size:15px}
+.division-members{text-align:left;font-size:14px;line-height:1.8}
+.division-member{padding:3px 0;border-bottom:1px dashed #d4e5d8}
+.division-member:last-child{border-bottom:0}
+.division-view-button{margin-top:9px;width:100%;background:#176b3a;color:#fff;border:0;border-radius:11px;padding:9px 10px;font-size:13px;font-weight:600}
+.division-members-overlay{position:fixed;inset:0;z-index:10060;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(10,29,18,.62);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.division-members-dialog{width:min(100%,420px);max-height:82vh;overflow:auto;background:linear-gradient(145deg,#fff,#f4fbf6);border:1px solid #d5e8da;border-radius:22px;padding:20px;box-shadow:0 22px 65px rgba(0,0,0,.28);animation:adminPop .18s ease-out}
+.division-members-dialog h3{margin:0 0 14px;color:#145b32;font-size:21px}
+.division-members-list{display:flex;flex-direction:column;gap:9px}
+.division-member-card{background:#f0f8f2;border:1px solid #cfe2d3;border-radius:13px;padding:12px;color:#52675a;overflow-wrap:anywhere}
+.division-member-card strong{display:block;color:#174f31;font-size:16px;margin-bottom:4px}
+.division-member-card .member-role{color:#176b3a;font-weight:600;font-size:13px}
+.division-member-card button{margin-top:8px}
+.division-members-close{width:100%;margin-top:15px;background:#176b3a;color:white}
+.division-member span{font-weight:600;color:#176b3a}
+.piket-thanks-overlay{position:fixed;inset:0;z-index:10050;background:rgba(12,35,22,.58);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}.piket-thanks-overlay.show{display:flex}.piket-thanks-dialog{width:min(100%,390px);background:#fafffb;border:1px solid #d7e9dc;border-radius:24px;padding:26px 22px;text-align:center;box-shadow:0 22px 65px rgba(0,0,0,.25);animation:adminPop .18s ease-out}.piket-thanks-dialog .thanks-icon{font-size:38px;margin-bottom:8px}.piket-thanks-dialog h3{color:#145b32;margin:0 0 10px}.piket-thanks-dialog p{color:#52675a;line-height:1.6;margin:0 0 18px}.piket-thanks-dialog button{min-width:120px}
+.confirm-overlay{position:fixed;inset:0;z-index:10001;background:rgba(12,35,22,.58);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:20px}
+.confirm-overlay.show{display:flex}
+.confirm-dialog{width:min(100%,380px);background:#fafffb;border:1px solid #d7e9dc;border-radius:24px;padding:24px;box-shadow:0 22px 65px rgba(0,0,0,.25);animation:adminPop .18s ease-out}
+.confirm-dialog h3{margin:0 0 8px;color:#145b32;font-size:21px}
+.confirm-dialog p{color:#5d7063;line-height:1.5}
+.confirm-actions{display:flex;gap:10px;margin-top:20px}
+.confirm-actions button{flex:1;margin:0}
+.confirm-cancel{background:#e9f1eb;color:#31563e}
+.confirm-yes{background:#b83232;color:white}.confirm-yes.confirm-positive{background:#176b3a;color:#fff}
+.toast{position:fixed;z-index:10002;left:16px;right:16px;bottom:24px;margin:auto;max-width:460px;background:#164f2e;color:#fff;padding:14px 18px;border-radius:14px;box-shadow:0 10px 30px #0003;opacity:0;transform:translateY(14px);pointer-events:none;transition:.22s;font-size:14px}
+.toast.show{opacity:1;transform:translateY(0)}
+.recap-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.recap-box{background:linear-gradient(145deg,#eff8f1,#e4f2e8);border:1px solid #cfe3d4;border-radius:15px;padding:14px}
+.recap-box strong{display:block;color:#176b3a;font-size:18px;overflow-wrap:anywhere}
+.recap-box small{color:#617568}
+@media(min-width:650px){.recap-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.attendance-person-link{border:0;background:transparent!important;color:#176b43!important;padding:0!important;margin:0!important;box-shadow:none!important;text-align:left;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+.attendance-daily-note{background:#f0f8f2;border:1px solid #d7e9dc;border-radius:12px;padding:11px;margin:10px 0;color:#52675a;font-size:13px;line-height:1.5}
+
+
+/* REVISI TABEL UANG KAS */
+.cash-table-wrap{width:100%;overflow-x:auto;margin:10px 0;border:1px solid #dce8de;border-radius:12px}
+.cash-table{width:100%;border-collapse:collapse;min-width:620px;background:#fbfefb;font-size:14px}
+.cash-table th{background:#eaf5ed;color:#176b43;text-align:left;padding:11px 9px;white-space:nowrap}
+.cash-table td{padding:11px 9px;border-top:1px solid #dce5dd;vertical-align:top}
+.cash-table .status-paid{color:#16733e;font-weight:700}
+.cash-table .status-partial{color:#a96d00;font-weight:700}
+.cash-table .status-unpaid{color:#ad3434;font-weight:700}
+.cash-table .link-button{border:0;background:transparent;color:#176b43;padding:0;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;box-shadow:none}
+
+.cash-summary{background:#f1f8f2;border:1px solid #dcebe0;border-radius:13px;padding:12px;margin:12px 0}
+.cash-summary strong{color:#176b3a}
+.cash-history{margin-top:12px}
+.cash-member-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cash-member-info input{background:#f1f6f2}
+@media(max-width:520px){.cash-member-info{grid-template-columns:1fr}}
+
+.finance-link{border:0;background:transparent;color:#176b43;padding:0;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;box-shadow:none;text-align:left}
+.finance-subtitle{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.reimburse-check{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;color:#805d12}.reimburse-check input{width:18px;height:18px;accent-color:#176b43}
+.receipt-eye{border:0;background:#eaf5ed;color:#176b43;border-radius:9px;padding:7px 10px;cursor:pointer;font-size:18px;box-shadow:none}
+.receipt-overlay{position:fixed;inset:0;background:#000b;z-index:10050;display:flex;align-items:center;justify-content:center;padding:18px}
+.receipt-modal{background:#fff;border-radius:16px;padding:12px;max-width: min(94vw,720px);max-height:90vh;overflow:auto}
+.receipt-modal img{display:block;max-width:100%;max-height:75vh;object-fit:contain}
+.receipt-modal button{margin-top:10px}
+
+.income-edit-overlay{position:fixed;inset:0;z-index:10020;background:rgba(10,29,18,.62);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:18px;animation:incomeFade .16s ease-out}
+.income-edit-dialog{width:min(100%,430px);background:linear-gradient(155deg,#fff 0%,#f5fbf6 100%);border:1px solid #d7e8dc;border-radius:25px;padding:23px;box-shadow:0 24px 70px rgba(0,0,0,.28);animation:adminPop .2s ease-out}
+.income-edit-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:15px;background:#e6f3e9;color:#176b3a;font-size:25px;font-weight:700;margin-bottom:13px}
+.income-edit-dialog h3{margin:0;color:#145b32;font-size:23px}
+.income-edit-desc{color:#627368;line-height:1.5;margin:8px 0 17px}
+.income-edit-bill{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 15px;margin-bottom:18px;background:#edf6ef;border:1px solid #d7e9dc;border-radius:14px;color:#587060}
+.income-edit-bill strong{color:#145b32;font-size:18px;text-align:right}
+.income-edit-dialog label{display:block;font-weight:700;color:#284b35;margin-bottom:8px}
+.income-edit-input-wrap{display:flex;align-items:center;gap:9px;border:2px solid #b9d8c2;background:#fff;border-radius:14px;padding:0 13px;transition:border-color .15s,box-shadow .15s}
+.income-edit-input-wrap:focus-within{border-color:#d6a51a;box-shadow:0 0 0 3px rgba(214,165,26,.13)}
+.income-edit-input-wrap span{font-weight:700;color:#176b3a;font-size:18px}
+.income-edit-input-wrap input{border:0!important;box-shadow:none!important;outline:0!important;min-width:0;width:100%;padding:15px 2px!important;margin:0;font-size:22px;font-weight:700;color:#183d29;background:transparent!important;border-radius:0!important}
+.income-edit-remaining{margin-top:10px;padding:11px 13px;background:#fff7e3;border:1px solid #f1dfaa;border-radius:12px;color:#795d17;font-size:14px}
+.income-edit-remaining strong{font-size:15px}
+.income-edit-remaining.is-paid{background:#eaf6ed;border-color:#cce4d2;color:#176b3a}
+.income-edit-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:20px}
+.income-edit-actions button{margin:0;min-width:0;padding:12px 10px;font-size:14px}
+.income-edit-cancel{background:#e9f1eb;color:#31563e}
+.income-edit-full{background:#e8f3eb;color:#176b3a;border:1px solid #c8dfce}
+.income-edit-save{grid-column:1/-1;background:#176b3a;color:white}
+
+.proker-edit-overlay{position:fixed;inset:0;z-index:10030;background:rgba(10,29,18,.64);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.proker-edit-dialog{width:min(100%,460px);max-height:92vh;overflow:auto;background:linear-gradient(155deg,#fff 0%,#f4faf5 100%);border:1px solid #d7e8dc;border-radius:23px;padding:22px;box-shadow:0 24px 70px rgba(0,0,0,.28);animation:adminPop .2s ease-out}
+.proker-edit-dialog h3{margin:0;color:#145b32;font-size:23px}
+.proker-edit-dialog .proker-edit-help{color:#627368;line-height:1.45;margin:7px 0 18px}
+.proker-edit-dialog label{display:block;font-weight:700;color:#284b35;margin:13px 0 7px}
+.proker-edit-dialog input,.proker-edit-dialog select{width:100%;box-sizing:border-box}
+.proker-edit-date-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;margin-top:14px;background:#edf6ef;border:1px solid #d7e9dc;border-radius:13px}
+.proker-edit-date-toggle label{margin:0}
+.proker-edit-date-toggle input{width:20px;height:20px;accent-color:#176b43}
+.proker-edit-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.proker-edit-actions button{margin:0}
+.proker-edit-actions .proker-edit-save{grid-column:1/-1;background:#176b3a;color:#fff}
+@media(max-width:360px){.proker-edit-dialog{padding:17px}.proker-edit-actions{gap:7px}}
+@keyframes incomeFade{from{opacity:0}to{opacity:1}}
+@media(max-width:360px){.income-edit-dialog{padding:18px}.income-edit-actions{grid-template-columns:1fr 1fr}.income-edit-actions button{font-size:13px}}
+
+
+.piket-history-table{min-width:650px}
+.piket-history-table th,.piket-history-table td{vertical-align:top;white-space:normal}
+.piket-present{color:#13763c;font-weight:700}
+.piket-absent{color:#858b87;font-weight:700}
+.piket-late{color:#d97706;font-weight:700}
+.piket-completed{color:#858b87!important;font-weight:700}
+.piket-completion-box{margin-top:14px;padding:13px;border:1px solid #d8e6dc;border-radius:13px;background:#f7fbf8}
+.piket-completion-box label{display:block;margin:8px 0;font-weight:700;color:#31563e}
+.piket-completion-box input[type=file]{width:100%;margin:5px 0 10px}
+.piket-completion-send{background:#176b3a!important;color:#fff!important;border:1px solid #176b3a!important;width:100%}
+.piket-alpha{color:#777;font-weight:700}
+.piket-late-no-permission{color:#8b9290;font-weight:700}
+.piket-backup{color:#777}
+.piket-replacement-used{color:#999;background:#f1f2f3}
+.piket-confirm-box{display:block;border:1px solid #d5e2da;border-radius:12px;padding:12px;margin:10px 0;background:#f6fbf7}
+.piket-confirm-box label{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-weight:500}
+.piket-confirm-box input{width:20px;height:20px;flex:0 0 auto;margin-top:2px}
+.piket-confirm-proof{margin-top:12px}
+.piket-confirm-proof input[type="file"],.piket-completion-box input[type="file"]{
+ display:block;width:100%;box-sizing:border-box;min-height:48px;margin:8px 0 12px;
+ padding:9px 10px;border:1px solid #cbd9cf;border-radius:12px;background:#fff;
+ color:#31563e;font:inherit;font-size:14px;line-height:1.35;overflow:hidden
+}
+.piket-confirm-proof input[type="file"]::file-selector-button,
+.piket-completion-box input[type="file"]::file-selector-button{
+ margin:0 10px 0 0;padding:8px 12px;border:0;border-radius:9px;
+ background:#e6f2e9;color:#176b43;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer
+}
+.piket-history small{display:inline-block;margin-top:4px;color:#777}
+.piket-proof-btn{display:inline-flex;align-items:center;justify-content:center;min-width:38px;min-height:34px;margin:2px;padding:5px 9px;border:1px solid #cfe2d4;border-radius:9px;background:#edf6ef;color:#176b43;font-size:17px;cursor:pointer}
+.piket-date-history{display:block;padding:8px 10px;margin:5px 0;border-bottom:1px solid #dce8df;line-height:1.5}
+.piket-date-history:last-child{border-bottom:0}
+.member-piket-recap summary{cursor:pointer;padding:4px}
+.piket-member-link{display:inline-block;border:0;background:transparent;color:#176b43;text-decoration:underline;text-underline-offset:4px;font:inherit;font-weight:700;padding:3px 0;cursor:pointer}
+.piket-recap-detail{background:#f7fbf8;border:1px solid #dce9df;border-radius:16px;padding:16px;margin:12px 0}
+.piket-recap-detail h3{color:#145b32;margin:14px 0 8px}
+.piket-status-legend{display:flex;flex-wrap:wrap;gap:10px 18px;padding:12px 14px;background:#edf6ef;border:1px solid #d7e8dc;border-radius:13px;margin:12px 0}
+.piket-status-legend span{white-space:nowrap;font-weight:600}
+/* Rekap piket: tabel ringkas dan mudah dibaca di layar HP */
+.piket-recap-wrap{border-radius:15px;box-shadow:0 2px 9px rgba(25,75,42,.05);}
+.piket-recap-table{min-width:850px;table-layout:fixed;font-size:14px}
+.piket-recap-table th:first-child,.piket-recap-table td:first-child{width:112px;}
+.piket-recap-table th:not(:first-child),.piket-recap-table td:not(:first-child){min-width:145px;text-align:center}
+.piket-recap-table th{white-space:normal;line-height:1.35;padding:13px 10px}
+.piket-recap-table td{padding:13px 10px;vertical-align:middle}
+.piket-recap-table tbody tr:nth-child(even){background:#f5faf6}
+.piket-recap-counts{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px;text-align:left;max-width:118px;margin:0 auto}
+.piket-recap-counts span{white-space:nowrap;display:flex;align-items:center;gap:4px;font-variant-numeric:tabular-nums}
+.piket-recap-counts b{font-weight:700;color:#294b35}
+.piket-recap-table .piket-member-link{font-size:15px}
+.piket-history .piket-history-entry{display:block;padding:7px 9px;margin:5px 0 0;border-left:3px solid #d7e6da;background:#f5faf6;border-radius:0 8px 8px 0;line-height:1.45}
+.piket-history .piket-history-entry.latest{border-left-color:#176b43;background:#edf6ef}
+@media(max-width:600px){.piket-recap-wrap{margin-left:-2px;margin-right:-2px}.piket-recap-table{min-width:820px}.piket-recap-table th:first-child,.piket-recap-table td:first-child{width:100px}.piket-history-table{min-width:620px}}
+.piket-history-separator{border-top:1px solid #d8e5dc;margin:7px 0}.piket-history-table td small{display:inline-block;margin-top:3px;color:#68766d}
+
+/* PENATAAN TABEL ABSENSI DAN KESEJAJARAN STRUKTUR */
+.cash-table.attendance-table th,
+.cash-table.attendance-table td,
+.cash-table.piket-history-table th,
+.cash-table.piket-history-table td {
+  text-align:center;
+  vertical-align:middle;
+}
+.cash-table.attendance-table th:first-child,
+.cash-table.attendance-table td:first-child {
+  text-align:left;
+}
+.cash-table.attendance-table td small {
+  display:inline-block;
+  line-height:1.45;
+}
+.cash-table.attendance-detail-table { min-width:650px; table-layout:fixed; }
+.cash-table.attendance-detail-table th:first-child { width:34%; }
+.cash-table.attendance-detail-table th:last-child { width:22%; }
+.cash-table.attendance-summary-table { min-width:650px; table-layout:fixed; }
+.cash-table.attendance-summary-table th:first-child { width:25%; }
+.cash-table.attendance-summary-table th:nth-child(2) { width:16%; }
+.cash-table.attendance-agenda-table { min-width:760px; }
+.cash-table.attendance-daily-table { min-width:520px; }
+.cash-table.piket-history-table { min-width:760px; table-layout:fixed; }
+.cash-table.piket-history-table th:first-child { width:14%; }
+.cash-table.piket-history-table th:nth-child(2) { width:14%; }
+.cash-table.piket-history-table th:last-child { width:14%; }
+.cash-table.piket-history-table td { overflow-wrap:anywhere; }
+.cash-table.piket-history-table td:nth-child(4) { text-align:center; }
+.structure-row { align-items:stretch; grid-auto-rows:1fr; }
+.structure-row > .structure-tile { height:100%; min-height:150px; display:flex; flex-direction:column; justify-content:flex-start; }
+.structure-row > .structure-tile .division-view-button { margin-top:auto; align-self:stretch; }
+@media(max-width:520px) {
+  .cash-table.attendance-table th,
+  .cash-table.attendance-table td,
+  .cash-table.piket-history-table th,
+  .cash-table.piket-history-table td { padding:10px 8px; }
+  .structure-row { gap:10px; }
+  .structure-row > .structure-tile { min-height:145px; }
+}
+
+
+
+/* Penyelarasan kartu inti struktur: ringkas, proporsional, dan konsisten di ponsel. */
+.structure-row.single > .structure-tile{min-height:0;height:auto;padding:15px 12px;justify-content:center}
+.structure-row:not(.single) > .structure-tile{min-height:112px;height:auto;padding:16px 10px;justify-content:center}
+.structure-row.single > .structure-tile strong{margin-bottom:5px}
+.structure-row:not(.single) > .structure-tile strong{margin-bottom:7px}
+@media(max-width:520px){
+  .structure-row.single > .structure-tile{min-height:88px;padding:14px 10px}
+  .structure-row:not(.single) > .structure-tile{min-height:112px;padding:15px 8px}
+}
+/* Menu aktif tampak sedikit masuk/tertekan agar posisi halaman mudah dikenali. */
+nav button{transition:transform .16s ease,background .16s ease,box-shadow .16s ease,border-color .16s ease}
+nav button.nav-active{background:#104d2e!important;color:#fff!important;transform:translateY(2px);box-shadow:inset 0 4px 8px rgba(0,0,0,.24),0 1px 2px rgba(0,0,0,.12)!important;border:1px solid rgba(255,255,255,.16)}
+nav button.nav-active:after{content:"";display:block;height:3px;width:18px;margin:5px auto 0;border-radius:5px;background:#f1d65a}
+
+/* Lobby aplikasi: tampilan pembuka yang lebih rapi dan modern */
+.lobby-main{max-width:920px;padding-top:26px;padding-bottom:34px}
+.lobby-card{padding:clamp(22px,5vw,48px);border:1px solid #e0ebe2;border-radius:22px;background:linear-gradient(150deg,#fff 0%,#f8fcf8 100%);box-shadow:0 12px 34px #174b2b12}
+.lobby-eyebrow{display:inline-block;padding:7px 12px;border-radius:20px;background:#edf6ef;color:#9a7a13;font-size:12px;font-weight:800;letter-spacing:1.2px}
+.lobby-title{margin:18px 0 12px;color:#176b3a;font-size:clamp(28px,5.5vw,43px);line-height:1.13;letter-spacing:-.7px}
+.lobby-lead{max-width:720px;margin:0;color:#53665a;font-size:clamp(15px,2.4vw,18px);line-height:1.65}
+.lobby-highlight{display:flex;align-items:center;gap:13px;margin:24px 0 28px;padding:16px;border:1px solid #dcebdd;border-radius:14px;background:#edf7ef;color:#145b32}
+.lobby-highlight-icon{display:grid;place-items:center;flex:0 0 42px;height:42px;border-radius:12px;background:#176b3a;color:white;font-size:22px}
+.lobby-highlight strong,.lobby-highlight small{display:block}.lobby-highlight small{margin-top:4px;color:#607468;line-height:1.4}
+.lobby-section-title{margin:26px 0 13px;font-size:20px;color:#145b32}
+.lobby-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lobby-feature{min-height:125px;padding:16px;border:1px solid #e0ebe2;border-radius:14px;background:#fff}
+.lobby-feature>span{display:block;margin-bottom:9px;color:#176b3a;font-size:23px;font-weight:bold}
+.lobby-feature strong,.lobby-feature small{display:block}.lobby-feature strong{color:#1a5434}.lobby-feature small{margin-top:5px;color:#68796e;line-height:1.45}
+.lobby-purpose{margin-top:24px;padding:3px 2px}.lobby-purpose p{margin:0;color:#53665a;line-height:1.7}
+.lobby-enter{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin:28px 0 0;padding:17px 20px;border-radius:12px;background:#176b3a;font-size:16px;letter-spacing:.3px;box-shadow:0 7px 16px #176b3a2b;transition:transform .18s,background .18s}
+.lobby-enter:active{transform:scale(.985)}.lobby-enter span{font-size:21px}
+.lobby-footnote{margin:17px 0 0;text-align:center;color:#829087;font-size:12px;line-height:1.5}
+#intro.lobby-leaving{animation:lobbyExit .24s ease forwards}
+#app.app-arriving{animation:appEnter .42s cubic-bezier(.2,.75,.25,1) both}
+@keyframes lobbyExit{to{opacity:0;transform:translateX(-34px)}}
+@keyframes appEnter{from{opacity:0;transform:translateX(42px)}to{opacity:1;transform:translateX(0)}}
+@media(max-width:520px){.lobby-main{padding:16px 12px 26px}.lobby-card{padding:22px 18px;border-radius:18px}.lobby-feature-grid{gap:9px}.lobby-feature{min-height:132px;padding:13px}.lobby-feature small{font-size:12px}}
+
+</style>
+</head>
+
+<body>
+
+<!-- HALAMAN PEMBUKA -->
+<section id="intro">
+  <header>
+    <div class="logo">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/7/7d/Logo_OSIS.svg"
+      alt="Logo OSIS"
+      onerror="this.style.display='none';this.parentElement.innerHTML='<span class=logo-fallback>LOGO OSIS</span>'">
+    </div>
+    <div>
+      <h2>OSIS Digital Center</h2>
+      <small>SMK Ki Hajar Dewantoro · Periode 2026–2027</small>
+    </div>
+  </header>
+  <div class="yellow-line"></div>
+
+  <main class="lobby-main">
+    <div class="card lobby-card">
+      <div class="lobby-eyebrow">RUANG DIGITAL PENGURUS OSIS</div>
+      <h1 class="lobby-title">Selamat Datang di OSIS Digital Center</h1>
+      <p class="lobby-lead">Satu pusat kendali untuk mengelola organisasi, menyatukan informasi, dan mendukung setiap kegiatan OSIS SMK Ki Hajar Dewantoro.</p>
+
+      <div class="lobby-highlight">
+        <span class="lobby-highlight-icon">✦</span>
+        <div><strong>Terorganisasi. Terhubung. Terarah.</strong><small>Administrasi OSIS dalam satu aplikasi yang mudah diakses.</small></div>
+      </div>
+
+      <h3 class="lobby-section-title">Apa yang bisa dilakukan?</h3>
+      <div class="lobby-feature-grid">
+        <div class="lobby-feature"><span>▦</span><strong>Kelola Organisasi</strong><small>Data anggota, struktur, dan pembagian divisi.</small></div>
+        <div class="lobby-feature"><span>◷</span><strong>Pantau Kehadiran</strong><small>Absensi, agenda, dan rekap kegiatan.</small></div>
+        <div class="lobby-feature"><span>▤</span><strong>Atur Administrasi</strong><small>Keuangan serta program kerja setiap divisi.</small></div>
+        <div class="lobby-feature"><span>◎</span><strong>Dokumentasikan</strong><small>Catatan kegiatan, dokumentasi, dan piket pengurus.</small></div>
+      </div>
+
+      <div class="lobby-purpose">
+        <h3 class="lobby-section-title">Bersama, kerja OSIS jadi lebih terarah</h3>
+        <p>Aplikasi ini dirancang untuk membantu pengurus bekerja lebih tertib, meningkatkan koordinasi antarbidang, dan menjaga informasi organisasi tetap tersusun. Setiap pengurus dapat mengakses informasi sesuai kebutuhan dan menjalankan tanggung jawab dengan lebih efektif.</p>
+      </div>
+
+      <button type="button" class="lobby-enter" onclick="enterWebsite()">MASUK KE APLIKASI <span>→</span></button>
+      <p class="lobby-footnote">OSIS Digital Center · SMK Ki Hajar Dewantoro · Periode 2026–2027</p>
+    </div>
+  </main>
+</section>
+
+<!-- HALAMAN LOGIN -->
+<section id="login" class="hidden">
+  <header>
+    <div class="logo">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/7/7d/Logo_OSIS.svg"
+      alt="Logo OSIS"
+      onerror="this.style.display='none';this.parentElement.innerHTML='<span class=logo-fallback>LOGO OSIS</span>'">
+    </div>
+    <div>
+      <h2>OSIS Digital Center</h2>
+      <small>SMK Ki Hajar Dewantoro · 2026–2027</small>
+    </div>
+  </header>
+  <div class="yellow-line"></div>
+
+  <main>
+    <div class="card">
+      <h2>Login Pengurus OSIS</h2>
+      <p class="muted">Silakan masukkan password untuk melanjutkan ke halaman utama.</p>
+
+      <form id="loginForm">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          placeholder="Masukkan password"
+          autocomplete="current-password"
+          required
+        >
+        <button type="submit" style="width:100%">LOGIN</button>
+      </form>
+
+      <p id="loginError" style="color:#b83232"></p>
+      <button type="button" onclick="showIntro()" style="background:#68776d">
+        Kembali
+      </button>
+    </div>
+  </main>
+</section>
+
+<!-- APLIKASI UTAMA -->
+<section id="app" class="hidden">
+  <header>
+    <div class="logo">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/7/7d/Logo_OSIS.svg"
+      alt="Logo OSIS"
+      onerror="this.style.display='none';this.parentElement.innerHTML='<span class=logo-fallback>LOGO OSIS</span>'">
+    </div>
+    <div>
+      <h2>OSIS Digital Center</h2>
+      <small>SMK Ki Hajar Dewantoro · 2026–2027</small>
+    </div>
+  </header>
+  <div class="yellow-line"></div>
+
+  <nav>
+    <button onclick="toggleAdmin()" id="adminButton">Admin</button>
+    <button data-page="dashboard" onclick="render('dashboard')">Dashboard</button>
+    <button data-page="struktur" onclick="render('struktur')">Struktur</button>
+    <button data-page="keuangan" onclick="render('keuangan')">Keuangan</button>
+    <button data-page="proker" onclick="render('proker')">Proker</button>
+    <button data-page="absensi" onclick="render('absensi')">Absensi</button>
+    <button data-page="agenda" onclick="render('agenda')">Agenda</button>
+    <button data-page="dokumentasi" onclick="render('dokumentasi')">Dokumentasi Piket</button>
+    <button data-page="sosmed" onclick="render('sosmed')">Media Sosial</button>
+    <button onclick="leaveWebsite()">Keluar</button>
+  </nav>
+
+  <main id="content"></main>
+</section>
+
+
+<div id="adminOverlay" class="admin-overlay" onclick="if(event.target===this)closeAdminModal()">
+  <div class="admin-dialog" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="admin-dialog-head">
+      <div class="admin-shield">🔐</div>
+      <div>
+        <h2 id="adminTitle">Login Admin</h2>
+        <p>OSIS Digital Center · 2026–2027</p>
+      </div>
+    </div>
+    <label for="adminPasswordInput">Password Admin</label>
+    <div class="admin-input-wrap">
+      <input id="adminPasswordInput" type="password" placeholder="Masukkan password admin" autocomplete="off"
+        onkeydown="if(event.key==='Enter')submitAdminLogin()">
+      <button type="button" class="admin-eye" onclick="toggleAdminPassword()">Lihat</button>
+    </div>
+    <div id="adminLoginError" class="admin-error"></div>
+    <div class="admin-actions">
+      <button type="button" class="admin-cancel" onclick="closeAdminModal()">Batal</button>
+      <button type="button" class="admin-submit" onclick="submitAdminLogin()">Masuk Admin</button>
+    </div>
+    <p class="admin-lock-note">Akses khusus pengurus yang diberi wewenang.</p>
+  </div>
+</div>
+
+
+<div id="confirmOverlay" class="confirm-overlay" aria-hidden="true">
+  <div class="confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <h3 id="confirmTitle">Konfirmasi</h3>
+    <p id="confirmMessage">Yakin ingin menghapus data ini?</p>
+    <div class="confirm-actions">
+      <button class="confirm-cancel" type="button" onclick="closeConfirm(false)">Batal</button>
+      <button class="confirm-yes" type="button" onclick="closeConfirm(true)">Ya, Hapus</button>
+    </div>
+  </div>
+</div>
+<div id="piketThanksOverlay" class="piket-thanks-overlay" onclick="if(event.target===this)closePiketThanks()"><div class="piket-thanks-dialog" role="dialog" aria-modal="true" aria-labelledby="piketThanksTitle"><div class="thanks-icon">🎉</div><h3 id="piketThanksTitle">Terima Kasih!</h3><p id="piketThanksMessage"></p><button type="button" onclick="closePiketThanks()">Tutup</button></div></div>
+<div id="toastMessage" class="toast" role="status"></div>
+
+<footer>OSIS Digital Center · SMK Ki Hajar Dewantoro · 2026–2027</footer>
+
+<script>
+"use strict";
+
+/* PENGATURAN LOGIN */
+const PASSWORD = "2026-2027";
+const STORAGE = "osis_digital_center_2026_2027";
+
+/* SINKRONISASI SUPABASE OSIS DIGITAL CENTER */
+const SUPABASE_FUNCTION_URL = "https://gbcuywdllslkobzgkxzm.supabase.co/functions/v1/osis-data";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_iLGetICPOZjLcmfgrEYnyw_SRXq36jO";
+let supabaseSaveTimer = null;
+let supabaseSyncReady = false;
+let supabaseSyncBusy = false;
+
+async function syncDataToSupabase() {
+  if (!supabaseSyncReady) return;
+  clearTimeout(supabaseSaveTimer);
+  supabaseSaveTimer = setTimeout(async () => {
+    try {
+      const response = await fetch(SUPABASE_FUNCTION_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_PUBLISHABLE_KEY,
+          "Authorization": `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+        },
+        body: JSON.stringify({ action: "write", adminPassword: PASSWORD, data: db })
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.success) throw new Error(result.error || `HTTP ${response.status}`);
+    } catch (error) {
+      console.error("Sinkronisasi Supabase gagal:", error);
+      showSupabaseSyncNotice("Data tersimpan di perangkat, tetapi belum tersinkron ke Supabase. Periksa koneksi atau konfigurasi Function.");
+    }
+  }, 900);
+}
+
+function showSupabaseSyncNotice(message) {
+  const id = "supabase-sync-notice";
+  let el = document.getElementById(id);
+  if (!el) {
+    el = document.createElement("div");
+    el.id = id;
+    el.style.cssText = "position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;padding:12px 14px;border-radius:12px;background:#fff3cd;color:#664d03;box-shadow:0 4px 18px #0002;font:14px/1.4 system-ui";
+    document.body.appendChild(el);
+  }
+  el.textContent = message;
+  clearTimeout(el._hideTimer);
+  el._hideTimer = setTimeout(() => el.remove(), 6500);
+}
+
+async function initializeSupabaseSync() {
+  if (supabaseSyncBusy) return;
+  supabaseSyncBusy = true;
+  try {
+    const response = await fetch(SUPABASE_FUNCTION_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": SUPABASE_PUBLISHABLE_KEY,
+        "Authorization": `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+      },
+      body: JSON.stringify({ action: "read" })
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.success || !result.data || typeof result.data !== "object") {
+      throw new Error(result.error || `HTTP ${response.status}`);
+    }
+    const remote = result.data;
+    const remoteHasData = Object.keys(remote).some(key => {
+      const value = remote[key];
+      return Array.isArray(value) ? value.length > 0 : (value && typeof value === "object" ? Object.values(value).some(Boolean) : Boolean(value));
+    });
+    const localRaw = localStorage.getItem(STORAGE);
+    const localHasData = !!localRaw && localRaw !== "{}";
+    if (remoteHasData) {
+      db = { ...cloneDefault(), ...remote, struktur: { ...DEFAULT_DATA.struktur, ...(remote.struktur || {}) } };
+      localStorage.setItem(STORAGE, JSON.stringify(db));
+      if (typeof render === "function" && currentPage) render(currentPage);
+    } else if (localHasData) {
+      // Migrasi awal: jika cloud masih kosong, pertahankan dan unggah data perangkat ini.
+      supabaseSyncReady = true;
+      await new Promise(resolve => {
+        supabaseSaveTimer = setTimeout(resolve, 0);
+        syncDataToSupabase();
+      });
+      return;
+    }
+    supabaseSyncReady = true;
+  } catch (error) {
+    console.error("Inisialisasi Supabase gagal:", error);
+    showSupabaseSyncNotice("Supabase belum tersambung. Data lokal tetap dipakai dan tidak dihapus.");
+  } finally {
+    supabaseSyncBusy = false;
+  }
+}
+
+
+/* DATA AWAL */
+const DEFAULT_DATA = {
+  anggota:[],
+  pengurusStruktur:[],
+  pemasukan:[],
+  pengeluaran:[],
+  kasPertemuan:[],
+  proker:[],
+  prokerDivisiHidden:[],
+  prokerDivisiCustom:[],
+  absensi:[],
+  agenda:[],
+  pengumuman:[],
+  piketJadwal:[],
+  absensiPiket:[],
+  notulen:[],
+  struktur:{
+    pembina:"",
+    ketua:"",
+    wakil:"",
+    sekretaris1:"",
+    sekretaris2:"",
+    bendahara1:"",
+    bendahara2:"",
+    humasInternal:"",
+    humasEksternal:"",
+    kedisiplinan:"",
+    media:"",
+    rohani:"",
+    upacara:""
+  }
+};
+
+function cloneDefault() {
+  return JSON.parse(JSON.stringify(DEFAULT_DATA));
+}
+
+function loadData() {
+  try {
+    const saved = localStorage.getItem(STORAGE);
+    if (!saved) return cloneDefault();
+
+    const parsed = JSON.parse(saved);
+
+    return {
+      ...cloneDefault(),
+      ...parsed,
+      struktur:{
+        ...DEFAULT_DATA.struktur,
+        ...(parsed.struktur || {}),
+        sekretaris1: parsed.struktur?.sekretaris1 || parsed.struktur?.sekretaris || "",
+        sekretaris2: parsed.struktur?.sekretaris2 || "",
+        bendahara1: parsed.struktur?.bendahara1 || parsed.struktur?.bendahara || "",
+        bendahara2: parsed.struktur?.bendahara2 || "",
+        media: parsed.struktur?.media || parsed.struktur?.pubdok || ""
+      }
+    };
+  } catch (error) {
+    return cloneDefault();
+  }
+}
+
+let db = loadData();
+if (!Array.isArray(db.piketJadwal)) db.piketJadwal = [];
+if (!Array.isArray(db.absensiPiket)) db.absensiPiket = [];
+if (!Array.isArray(db.kasPertemuan)) db.kasPertemuan = [];
+if (!Array.isArray(db.proker)) db.proker = [];
+if (!Array.isArray(db.prokerDivisiHidden)) db.prokerDivisiHidden = [];
+if (!Array.isArray(db.prokerDivisiCustom)) db.prokerDivisiCustom = [];
+// Migrasi nama struktur lama agar tidak hilang setelah format struktur diperbarui.
+if (!Array.isArray(db.pengurusStruktur)) db.pengurusStruktur = [];
+if (db.pengurusStruktur.length === 0 && db.struktur) {
+  const oldMap = [
+    ["pembina", "Pembina"], ["ketua", "Ketua"], ["wakil", "Wakil Ketua"],
+    ["sekretaris1", "Sekretaris 1"], ["sekretaris2", "Sekretaris 2"],
+    ["bendahara1", "Bendahara 1"], ["bendahara2", "Bendahara 2"],
+    ["humasInternal", "Humas Internal"], ["humasEksternal", "Humas Eksternal"],
+    ["kedisiplinan", "Kedisiplinan"], ["media", "Media"], ["rohani", "Rohani"], ["upacara", "Upacara"]
+  ];
+  oldMap.forEach(([key, jabatan]) => {
+    if (db.struktur[key]) db.pengurusStruktur.push({nama:db.struktur[key], kelas:"", jabatan});
+  });
+  if (db.pengurusStruktur.length) localStorage.setItem(STORAGE, JSON.stringify(db));
+}
+let currentPage = "dashboard";
+let adminMode = false;
+
+function enterWebsite() {
+  const intro = document.getElementById("intro");
+  const app = document.getElementById("app");
+  document.getElementById("login").classList.add("hidden");
+  playUiSound("enter");
+  intro.classList.add("lobby-leaving");
+  window.setTimeout(() => {
+    intro.classList.add("hidden");
+    intro.classList.remove("lobby-leaving");
+    app.classList.remove("hidden");
+    app.classList.add("app-arriving");
+    render("dashboard");
+    updateAdminButton();
+    window.setTimeout(() => app.classList.remove("app-arriving"), 480);
+  }, 220);
+}
+
+// Suara antarmuka singkat dan lembut untuk setiap tombol/menu.
+let uiAudioContext = null;
+function playUiSound(kind="tap") {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    uiAudioContext = uiAudioContext || new AudioCtx();
+    if (uiAudioContext.state === "suspended") uiAudioContext.resume();
+    const now = uiAudioContext.currentTime;
+    const notes = kind === "enter" ? [523.25, 659.25, 783.99] : kind === "success" ? [659.25, 783.99, 987.77] : [660];
+    notes.forEach((frequency, index) => {
+      const oscillator = uiAudioContext.createOscillator();
+      const gain = uiAudioContext.createGain();
+      const start = now + index * (kind === "enter" || kind === "success" ? 0.09 : 0);
+      oscillator.type = "sine";
+      oscillator.frequency.setValueAtTime(frequency, start);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(kind === "enter" || kind === "success" ? 0.04 : 0.022, start + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + (kind === "enter" || kind === "success" ? 0.19 : 0.075));
+      oscillator.connect(gain);
+      gain.connect(uiAudioContext.destination);
+      oscillator.start(start);
+      oscillator.stop(start + (kind === "enter" ? 0.2 : 0.085));
+    });
+  } catch (_) { /* Audio tidak didukung atau diblokir perangkat; aplikasi tetap berjalan. */ }
+}
+
+document.addEventListener("click", function(event) {
+  const button = event.target.closest("button, .btn, a");
+  if (!button || button.disabled || button.classList.contains("lobby-enter")) return;
+  playUiSound("tap");
+}, true);
+
+function updateAdminButton() {
+  const button = document.getElementById("adminButton");
+  if (button) button.textContent = adminMode ? "Admin Aktif" : "Admin";
+}
+
+function toggleAdmin() {
+  if (adminMode) {
+    logout();
+    return;
+  }
+  openAdminModal();
+}
+
+function openAdminModal() {
+  const overlay = document.getElementById("adminOverlay");
+  const input = document.getElementById("adminPasswordInput");
+  const error = document.getElementById("adminLoginError");
+  if (!overlay || !input) return;
+  error.textContent = "";
+  input.value = "";
+  input.type = "password";
+  overlay.classList.add("show");
+  setTimeout(() => input.focus(), 40);
+}
+
+function closeAdminModal() {
+  const overlay = document.getElementById("adminOverlay");
+  if (overlay) overlay.classList.remove("show");
+}
+
+function toggleAdminPassword() {
+  const input = document.getElementById("adminPasswordInput");
+  const button = document.querySelector(".admin-eye");
+  if (!input || !button) return;
+  input.type = input.type === "password" ? "text" : "password";
+  button.textContent = input.type === "password" ? "Lihat" : "Sembunyi";
+}
+
+function submitAdminLogin() {
+  const input = document.getElementById("adminPasswordInput");
+  const error = document.getElementById("adminLoginError");
+  if (!input || !error) return;
+  const normalizedPassword = String(input.value || "")
+    .trim()
+    .replace(/[\u2010-\u2015\u2212]/g, "-")
+    .replace(/\s+/g, "");
+  if (normalizedPassword !== PASSWORD) {
+    error.textContent = "Password belum cocok. Pastikan ditulis 2026-2027 (ada angka 2 setelah tanda -).";
+    input.focus();
+    input.select();
+    return;
+  }
+  adminMode = true;
+  closeAdminModal();
+  updateAdminButton();
+  render(currentPage);
+  alert("Mode admin aktif. Kamu sekarang bisa mengelola data.");
+}
+
+function requireAdmin() {
+  if (!adminMode) {
+    alert("Fitur ini hanya bisa digunakan melalui menu Admin.");
+    return false;
+  }
+  return true;
+}
+
+/* NAVIGASI HALAMAN */
+function showIntro() {
+  document.getElementById("intro").classList.remove("hidden");
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("app").classList.add("hidden");
+}
+
+function showLogin() {
+  document.getElementById("intro").classList.add("hidden");
+  document.getElementById("login").classList.remove("hidden");
+  document.getElementById("app").classList.add("hidden");
+  document.getElementById("password").value = "";
+  document.getElementById("loginError").textContent = "";
+}
+
+/* PROSES LOGIN */
+document.getElementById("loginForm").addEventListener("submit",function(event) {
+  event.preventDefault();
+
+  const enteredPassword =
+    document.getElementById("password").value.trim();
+
+  if (enteredPassword === PASSWORD) {
+    document.getElementById("login").classList.add("hidden");
+    document.getElementById("intro").classList.add("hidden");
+    document.getElementById("app").classList.remove("hidden");
+
+    document.getElementById("loginError").textContent = "";
+    document.getElementById("password").value = "";
+
+    render("dashboard");
+  } else {
+    document.getElementById("loginError").textContent =
+      "Password salah. Silakan periksa kembali.";
+  }
+});
+
+function logout() {
+  adminMode = false;
+  updateAdminButton();
+  render(currentPage);
+  alert("Mode admin dinonaktifkan. Website tetap bisa dilihat.");
+}
+
+function leaveWebsite() {
+  adminMode = false;
+  updateAdminButton();
+  showIntro();
+}
+
+/* FUNGSI UMUM */
+function save() {
+  try {
+    localStorage.setItem(STORAGE,JSON.stringify(db));
+    syncDataToSupabase();
+    return true;
+  } catch(error) {
+    alert("Data tidak dapat disimpan. Periksa penyimpanan browser.");
+    return false;
+  }
+}
+
+function val(id) {
+  return document.getElementById(id).value.trim();
+}
+
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g,function(char) {
+    return {
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#39;"
+    }[char];
+  });
+}
+
+function rupiah(value) {
+  return "Rp" + Number(value || 0).toLocaleString("id-ID");
+}
+
+function parseMoneyInput(value) {
+  const digits=String(value ?? "").replace(/[^0-9]/g,"");
+  return digits ? Number(digits) : 0;
+}
+function formatMoneyInput(input) {
+  if(!input) return;
+  const digits=String(input.value||"").replace(/[^0-9]/g,"");
+  input.value=digits?Number(digits).toLocaleString("id-ID"):"";
+}
+function moneyField(label,id,placeholder="Masukkan nominal") {
+  return `<label for="${id}">${label}</label><input id="${id}" type="text" inputmode="numeric" autocomplete="off" placeholder="${placeholder}" oninput="formatMoneyInput(this)">`;
+}
+
+function total(arr) {
+  return arr.reduce((sum,item) => sum + Number(item.nominal || 0),0);
+}
+
+function box(title,content) {
+  return `<div class="card"><h2>${title}</h2>${content}</div>`;
+}
+
+function field(label,id,type="text",placeholder="") {
+  return `
+    <label for="${id}">${label}</label>
+    <input id="${id}" type="${type}" placeholder="${placeholder}">
+  `;
+}
+
+function area(label,id,placeholder="") {
+  return `
+    <label for="${id}">${label}</label>
+    <textarea id="${id}" placeholder="${placeholder}"></textarea>
+  `;
+}
+
+function item(title,description,buttons="") {
+  return `
+    <div class="item">
+      <strong>${esc(title)}</strong>
+      <p>${esc(description)}</p>
+      <div class="actions">${buttons}</div>
+    </div>
+  `;
+}
+
+
+let confirmAction = null;
+let toastTimer = null;
+function alert(message) {
+  const toast=document.getElementById("toastMessage");
+  if (!toast) { console.log(message); return; }
+  toast.textContent=String(message);
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>toast.classList.remove("show"),2800);
+}
+function askConfirm(message, callback, options = {}) {
+  const overlay=document.getElementById("confirmOverlay");
+  const text=document.getElementById("confirmMessage");
+  const title=document.getElementById("confirmTitle");
+  const yes=document.querySelector("#confirmOverlay .confirm-yes");
+  if (!overlay || !text) { if (window.confirm(message)) callback(); return; }
+  text.textContent=message;
+  if (title) title.textContent=options.title || "Konfirmasi Hapus";
+  if (yes) {
+    yes.textContent=options.confirmText || "Ya, Hapus";
+    yes.classList.toggle("confirm-positive", !!options.positive);
+  }
+  confirmAction=callback;
+  overlay.classList.add("show");
+  overlay.setAttribute("aria-hidden","false");
+}
+function closeConfirm(approved) {
+  const overlay=document.getElementById("confirmOverlay");
+  if (overlay) { overlay.classList.remove("show"); overlay.setAttribute("aria-hidden","true"); }
+  const action=confirmAction; confirmAction=null;
+  if (approved && typeof action === "function") action();
+}
+function removeAnggotaFromStructure(index) {
+  if (!requireAdmin()) return;
+  const person=db.anggota[index];
+  if (!person) return;
+  askConfirm(`Hapus ${person.nama} dari data anggota dan struktur divisi?`,()=>{
+    db.anggota.splice(index,1);
+    if(save()) render("struktur");
+  });
+}
+
+function removeRecord(key,index) {
+  if (!requireAdmin()) return;
+  askConfirm("Apakah kamu yakin ingin menghapus data ini?",()=>{
+    if (!Array.isArray(db[key]) || !db[key][index]) return;
+    db[key].splice(index,1);
+    save();
+    render(currentPage);
+  });
+}
+
+/* STRUKTUR ORGANISASI */
+const STRUCTURE_LABELS = {
+  pembina:"Pembina",
+  ketua:"Ketua",
+  wakil:"Wakil Ketua",
+  sekretaris1:"Sekretaris 1",
+  sekretaris2:"Sekretaris 2",
+  bendahara1:"Bendahara 1",
+  bendahara2:"Bendahara 2",
+  humasInternal:"Humas Internal",
+  humasEksternal:"Humas Eksternal",
+  kedisiplinan:"Kedisiplinan",
+  media:"Media",
+  rohani:"Rohani",
+  upacara:"Upacara"
+};
+
+function saveStruktur() {
+  if (!requireAdmin()) return;
+  Object.keys(STRUCTURE_LABELS).forEach(key => {
+    db.struktur[key] =
+      document.getElementById("s_" + key).value.trim();
+  });
+
+  if (save()) {
+    alert("Struktur organisasi berhasil disimpan.");
+    render("struktur");
+  }
+}
+
+const DIVISI_LIST = ["Humas Internal", "Humas Eksternal", "Kedisiplinan", "Media", "Rohani", "Upacara"];
+
+const DIVISI_INTI = [
+  "Ketua", "Wakil Ketua", "Sekretaris 1", "Sekretaris 2", "Bendahara 1", "Bendahara 2",
+  "Humas Internal", "Penanggung Jawab Humas Internal", "Koordinator Humas Internal",
+  "Humas Eksternal", "Penanggung Jawab Humas Eksternal", "Koordinator Humas Eksternal",
+  "Kedisiplinan", "Penanggung Jawab Kedisiplinan", "Koordinator Kedisiplinan",
+  "Media", "Penanggung Jawab Media", "Koordinator Media",
+  "Rohani", "Penanggung Jawab Rohani", "Koordinator Rohani",
+  "Upacara", "Penanggung Jawab Upacara", "Koordinator Upacara"
+];
+const DIVISI_EVENT = [
+  "Ketua Umum (Ketum)", "Ketua Pelaksana (Ketuplak)", "Wakil Ketua Pelaksana (Waketuplak)",
+  "Acara", "Penanggung Jawab Acara", "Perlengkapan", "Penanggung Jawab Perlengkapan",
+  "Konsumsi", "Penanggung Jawab Konsumsi", "Keamanan", "Penanggung Jawab Keamanan",
+  "Humas", "Penanggung Jawab Humas", "Medis", "Penanggung Jawab Medis"
+];
+const JABATAN_STRUKTUR = [
+  "Pembina", "Ketua", "Wakil Ketua", "Sekretaris 1", "Sekretaris 2", "Bendahara 1", "Bendahara 2",
+  ...DIVISI_INTI.slice(6)
+];
+function divisiByCategory(category) {
+  return category === "Event" ? DIVISI_EVENT : DIVISI_INTI;
+}
+function categoryOptions(id) {
+  return `<label for="${id}">Kategori Kegiatan</label><select id="${id}" onchange="updateCategoryFields('${id}')"><option value="">Pilih kategori</option><option value="Internal">Internal</option><option value="Event">Event</option></select>`;
+}
+function updateCategoryFields(id) {
+  if (id !== "ab_kategori") return;
+  const category = document.getElementById(id)?.value || "";
+  const wrap = document.getElementById("ab_divisi_wrap");
+  const activityWrap = document.getElementById("ab_activity_wrap");
+  const statusWrap = document.getElementById("ab_status_wrap");
+  if (!wrap || !statusWrap) return;
+
+  if (category === "Harian") {
+    wrap.innerHTML = `<p class="muted">Absensi harian berlaku untuk seluruh pengurus OSIS.</p>`;
+    if (activityWrap) activityWrap.innerHTML = `<input id="ab_kegiatan" type="hidden" value="Kehadiran Sekolah">`;
+    statusWrap.innerHTML = `<label for="ab_status">✅ Status Kehadiran</label>
+      <select id="ab_status" onchange="updateAttendanceStatus()">
+        <option value="">Pilih status</option><option>Hadir</option><option>Izin</option>
+      </select>`;
+  } else {
+    const options = category ? divisiByCategory(category) : [];
+    wrap.innerHTML = category ? `<label for="ab_divisi">Divisi ${category === 'Event' ? 'Acara' : 'Inti'}</label><select id="ab_divisi"><option value="">Pilih divisi</option>${options.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('')}</select>` : '';
+    if (activityWrap) activityWrap.innerHTML = `${field("Nama Kegiatan","ab_kegiatan","text","Contoh: Rapat koordinasi")}`;
+    statusWrap.innerHTML = `<label for="ab_status">Keterangan</label>
+      <select id="ab_status" onchange="updateAttendanceStatus()">
+        <option value="">Pilih keterangan</option><option>Hadir</option><option>Izin</option><option>Alfa</option>
+      </select>`;
+  }
+  updateAttendanceStatus();
+}
+function updateAttendanceStatus() {
+  const status = val("ab_status");
+  const wrap = document.getElementById("ab_alasan_wrap");
+  if (!wrap) return;
+  if (status === "Izin") {
+    wrap.innerHTML = field("📝 Alasan Izin", "ab_alasan", "text", "Tuliskan alasan izin");
+  } else {
+    wrap.innerHTML = "";
+  }
+}
+
+
+/* TAMBAH DATA */
+function updateAnggotaFields() {
+  const jabatan = val("a_jabatan");
+  const area = document.getElementById("a_divisi_wrap");
+  if (!area) return;
+  const isDivisi = ["Koordinator Divisi", "Penanggung Jawab Divisi", "Anggota Divisi"].includes(jabatan);
+  area.innerHTML = isDivisi ? `
+    <label for="a_divisi">Divisi</label>
+    <select id="a_divisi">
+      <option value="">Pilih divisi</option>
+      ${DIVISI_LIST.map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join("")}
+    </select>
+  ` : "";
+}
+
+function addAnggota() {
+  if (!requireAdmin()) return;
+  const nama=val("a_nama");
+  const kelas=val("a_kelas");
+  const jabatan=val("a_jabatan");
+  const divisi=document.getElementById("a_divisi")?.value || "";
+  const needsDivision=["Koordinator Divisi", "Penanggung Jawab Divisi", "Anggota Divisi"].includes(jabatan);
+  if (!nama || !kelas || !jabatan || (needsDivision && !divisi)) {
+    return alert("Lengkapi nama, kelas, jabatan, dan divisi jika diperlukan.");
+  }
+  db.anggota.push({nama,kelas,jabatan,divisi});
+  if (save()) render("anggota");
+}
+
+function updateStructureClassField() {
+  const jabatan=val("st_jabatan");
+  const wrap=document.getElementById("st_kelas_wrap");
+  const input=document.getElementById("st_kelas");
+  if (!wrap || !input) return;
+  const isPembina=String(jabatan).toLowerCase()==="pembina";
+  wrap.style.display=isPembina?"none":"block";
+  input.required=!isPembina;
+  if(isPembina) input.value="";
+}
+function addStrukturPerson() {
+  if (!requireAdmin()) return;
+  const nama=val("st_nama"), jabatan=val("st_jabatan");
+  const kelas=String(jabatan).toLowerCase()==="pembina"?"":val("st_kelas");
+  if (!nama || !jabatan || (String(jabatan).toLowerCase()!=="pembina" && !kelas)) return alert("Lengkapi nama dan jabatan/divisi. Kelas diperlukan selain untuk Pembina.");
+  if (!Array.isArray(db.pengurusStruktur)) db.pengurusStruktur=[];
+  db.pengurusStruktur.push({nama,kelas,jabatan});
+  if (save()) render("struktur");
+}
+function removeStructurePerson(index, group) {
+  if (!requireAdmin()) return;
+  const coreNames=["Pembina","Ketua","Wakil Ketua","Sekretaris 1","Sekretaris 2","Bendahara 1","Bendahara 2"];
+  const list=(db.pengurusStruktur||[]).filter(x=>coreNames.includes(x.jabatan) === (group===0));
+  const target=list[index];
+  if (!target) return;
+  askConfirm("Hapus data pengurus ini?",()=>{
+    const actual=(db.pengurusStruktur||[]).indexOf(target);
+    if(actual<0) return;
+    db.pengurusStruktur.splice(actual,1);
+    if (save()) render("struktur");
+  });
+}
+
+let otherIncomeEditIndex = null;
+function editOtherIncome(index) {
+  if (!requireAdmin()) return;
+  const record = db.pemasukan?.[Number(index)];
+  if (!record || record.kategori !== "Lainnya") return;
+  const bill = Number(record.tagihan ?? record.nominal ?? 0);
+  const currentPaid = Number(record.dibayar ?? record.nominal ?? 0);
+  otherIncomeEditIndex = Number(index);
+  document.getElementById("otherIncomeEditModal")?.remove();
+  const overlay = document.createElement("div");
+  overlay.id = "otherIncomeEditModal";
+  overlay.className = "income-edit-overlay show";
+  overlay.innerHTML = `
+    <section class="income-edit-dialog" role="dialog" aria-modal="true" aria-labelledby="incomeEditTitle">
+      <div class="income-edit-icon">✎</div>
+      <h3 id="incomeEditTitle">Edit Pembayaran</h3>
+      <p class="income-edit-desc">Perbarui jumlah pembayaran untuk <strong>${esc(record.ket || "pemasukan ini")}</strong>.</p>
+      <div class="income-edit-bill"><span>Total tagihan</span><strong>${rupiah(bill)}</strong></div>
+      <label for="otherIncomePaidInput">Jumlah yang sudah dibayar</label>
+      <div class="income-edit-input-wrap"><span>Rp</span><input id="otherIncomePaidInput" type="text" inputmode="numeric" autocomplete="off" value="${currentPaid ? currentPaid.toLocaleString("id-ID") : "0"}" aria-describedby="otherIncomeRemaining"></div>
+      <div class="income-edit-remaining" id="otherIncomeRemaining">Sisa kekurangan: <strong>${rupiah(Math.max(0,bill-currentPaid))}</strong></div>
+      <div class="income-edit-actions">
+        <button type="button" class="income-edit-cancel" onclick="closeOtherIncomeEdit()">Batal</button>
+        <button type="button" class="income-edit-full" onclick="setOtherIncomePaidFull()">Tandai Lunas</button>
+        <button type="button" class="income-edit-save" onclick="saveOtherIncomeEdit()">Simpan</button>
+      </div>
+    </section>`;
+  overlay.addEventListener("click", event => { if (event.target === overlay) closeOtherIncomeEdit(); });
+  document.body.appendChild(overlay);
+  const input = document.getElementById("otherIncomePaidInput");
+  input.addEventListener("input", () => {
+    formatMoneyInput(input);
+    updateOtherIncomeRemaining(bill);
+  });
+  input.focus();
+  input.select();
+}
+function updateOtherIncomeRemaining(bill) {
+  const input = document.getElementById("otherIncomePaidInput");
+  const remaining = document.getElementById("otherIncomeRemaining");
+  if (!input || !remaining) return;
+  const paid = parseMoneyInput(input.value);
+  remaining.innerHTML = `Sisa kekurangan: <strong>${rupiah(Math.max(0, bill-paid))}</strong>`;
+  remaining.classList.toggle("is-paid", paid >= bill && bill > 0);
+}
+function setOtherIncomePaidFull() {
+  const record = db.pemasukan?.[otherIncomeEditIndex];
+  const input = document.getElementById("otherIncomePaidInput");
+  if (!record || !input) return;
+  const bill = Number(record.tagihan ?? record.nominal ?? 0);
+  input.value = bill.toLocaleString("id-ID");
+  updateOtherIncomeRemaining(bill);
+}
+function closeOtherIncomeEdit() {
+  document.getElementById("otherIncomeEditModal")?.remove();
+  otherIncomeEditIndex = null;
+}
+function saveOtherIncomeEdit() {
+  if (!requireAdmin()) return;
+  const record = db.pemasukan?.[otherIncomeEditIndex];
+  const input = document.getElementById("otherIncomePaidInput");
+  if (!record || !input) return;
+  const bill = Number(record.tagihan ?? record.nominal ?? 0);
+  const paid = parseMoneyInput(input.value);
+  if (!Number.isFinite(paid) || paid < 0 || paid > bill) {
+    updateOtherIncomeRemaining(bill);
+    input.focus();
+    alert("Jumlah dibayar tidak boleh kurang dari 0 atau melebihi tagihan " + rupiah(bill) + ".");
+    return;
+  }
+  record.dibayar = paid;
+  record.nominal = paid;
+  record.kekurangan = Math.max(0, bill - paid);
+  closeOtherIncomeEdit();
+  if (save()) render("keuangan");
+}
+
+function updateExpenseSourceFields() {
+  const source=val("q_source");
+  const wrap=document.getElementById("q_source_fields");
+  if(!wrap) return;
+  wrap.innerHTML=source==="pribadi"
+    ? `${field("Nama yang menggunakan uang pribadi","q_person","text","Masukkan nama saja")}<p class="muted">Status penggantian uang dapat ditandai dari tabel pengeluaran.</p>`
+    : source==="sponsor" ? '<p class="muted">Pengeluaran ini menggunakan dana sponsor.</p>'
+    : '<p class="muted">Pengeluaran akan dicatat sebagai penggunaan uang kas.</p>';
+}
+
+function addFinance(key) {
+  if (!requireAdmin()) return;
+  if(key!=="pengeluaran") return;
+  const ket=val("q_ket");
+  const nominal=parseMoneyInput(val("q_nom"));
+  const source=val("q_source")||"kas";
+  const person=document.getElementById("q_person")?.value.trim()||"";
+  const tanggal=val("q_tanggal")||new Date().toISOString().slice(0,10);
+  if (!ket || !Number.isFinite(nominal) || nominal<=0) return alert("Isi keterangan dan nominal dengan benar.");
+  if(source==="pribadi"&&!person) return alert("Isi nama yang menggunakan uang pribadi.");
+  const receiptInput=document.getElementById("q_receipt");
+  const file=receiptInput?.files?.[0];
+  const commit=receipt=>{
+    db.pengeluaran.push({ket,nominal,source,person:source==="pribadi"?person:"",reimbursed:false,receipt:receipt||"",tanggal});
+    if(save()) render("keuangan");
+  };
+  if(file){if(!file.type.startsWith("image/"))return alert("Kuitansi harus berupa file gambar.");compressReceiptImage(file,commit);}else commit("");
+}
+
+function toggleExpenseReimbursed(index,checked) {
+  if(!requireAdmin()) return;
+  const expense=db.pengeluaran?.[Number(index)];
+  if(!expense || (expense.source||"kas")!=="pribadi") return;
+  expense.reimbursed=!!checked;
+  if(save()) render("keuangan");
+}
+
+
+
+function compressReceiptImage(file, callback) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, 1200 / Math.max(img.width, img.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(img.width * scale));
+      canvas.height = Math.max(1, Math.round(img.height * scale));
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      callback(canvas.toDataURL("image/jpeg", 0.72));
+    };
+    img.onerror = () => callback(reader.result);
+    img.src = reader.result;
+  };
+  reader.onerror = () => alert("Foto kuitansi gagal dibaca.");
+  reader.readAsDataURL(file);
+}
+
+
+function updateCashMemberFields() {
+  const memberIndex=val("p_kas_member");
+  const member=getOsisMembers()[Number(memberIndex)];
+  const kelas=document.getElementById("p_kas_kelas");
+  const divisi=document.getElementById("p_kas_divisi");
+  if (kelas) kelas.value=member?.kelas||"";
+  if (divisi) divisi.value=member?.divisi||member?.jabatan||"";
+}
+function updateCashAgendaFields() {
+  const agendaIndex=val("p_kas_agenda");
+  const agenda=db.agenda?.[Number(agendaIndex)];
+  const nominal=document.getElementById("p_kas_nominal");
+  const meeting=agenda?(db.kasPertemuan||[]).find(x=>x.agendaNama===agenda.nama&&x.tanggal===agenda.tanggal):null;
+  if(nominal) {
+    if(meeting) { nominal.value=Number(meeting.nominal||0).toLocaleString("id-ID"); nominal.readOnly=true; nominal.dataset.locked="1"; }
+    else { nominal.readOnly=false; nominal.dataset.locked="0"; }
+  }
+}
+function updateFinanceCategory() {
+  const category = val("p_kategori");
+  const wrap = document.getElementById("p_category_fields");
+  if (!wrap) return;
+  if (category === "Uang Kas") {
+    const agendaOptions = (db.agenda || []).map((a,i) =>
+      `<option value="${i}">${esc(a.nama)} · ${esc(a.tanggal || "-")}</option>`).join("");
+    const members=getOsisMembers();
+    const memberOptions=members.map((m,i)=>`<option value="${i}">${esc(m.nama)}</option>`).join("");
+    wrap.innerHTML = `
+      ${moneyField("💵 Nominal tagihan per anggota","p_kas_nominal","Ditentukan saat agenda dibuat")}
+      <label for="p_kas_agenda">🗓️ Agenda</label>
+      <select id="p_kas_agenda" onchange="updateCashAgendaFields()"><option value="">Pilih agenda</option>${agendaOptions}</select>
+      <label for="p_kas_member">👤 Nama</label>
+      <select id="p_kas_member" onchange="updateCashMemberFields()"><option value="">Pilih nama anggota</option>${memberOptions}</select>
+      <div class="cash-member-info">
+        <div><label for="p_kas_kelas">🏫 Kelas</label><input id="p_kas_kelas" readonly placeholder="Otomatis dari Struktur/Anggota"></div>
+        <div><label for="p_kas_divisi">🏢 Divisi</label><input id="p_kas_divisi" readonly placeholder="Otomatis dari Struktur/Anggota"></div>
+        <div>${moneyField("💵 Nominal dibayar","p_kas_paid","Contoh: 50000")}</div>
+      </div>
+      <label for="p_kas_date">📆 Tanggal Pembayaran</label><input id="p_kas_date" type="date" value="${new Date().toISOString().slice(0,10)}">
+      <p class="muted">Nominal tagihan mengikuti agenda dan terkunci setelah pencatatan pertama. Nama, kelas, dan divisi mengikuti data Struktur/Anggota. Pembayaran dapat dicatat bertahap.</p>
+    `;
+  } else if (category === "Lainnya") {
+    wrap.innerHTML = `${field("📝 Keterangan","p_ket","text","Contoh: Sponsor kegiatan")}${moneyField("💵 Nominal tagihan","p_nom","Masukkan nominal tagihan")}${moneyField("💵 Nominal dibayar","p_other_paid","Masukkan jumlah yang sudah dibayar")}<label for="p_other_date">📆 Tanggal Pembayaran</label><input id="p_other_date" type="date" value="${new Date().toISOString().slice(0,10)}">`;
+  } else {
+    wrap.innerHTML = "";
+  }
+}
+function addFinanceWithCategory() {
+  if (!requireAdmin()) return;
+  const category = val("p_kategori");
+  const receiptInput = document.getElementById("p_receipt");
+  const file = receiptInput?.files?.[0];
+  if (category === "Uang Kas") {
+    const agendaIndex = val("p_kas_agenda");
+    const memberIndex = val("p_kas_member");
+    const nominalPerMemberInput = document.getElementById("p_kas_nominal");
+    const paidNominal = parseMoneyInput(val("p_kas_paid"));
+    const members=getOsisMembers();
+    const member=members[Number(memberIndex)];
+    if (agendaIndex === "" || !Number.isInteger(Number(agendaIndex)) || !db.agenda?.[Number(agendaIndex)])
+      return alert("Pilih agenda terlebih dahulu.");
+    if (!member || memberIndex === "") return alert("Pilih nama anggota.");
+    if (!Number.isFinite(paidNominal) || paidNominal<=0)
+      return alert("Isi nominal yang dibayar dengan benar.");
+    const agenda = db.agenda[Number(agendaIndex)];
+    let meeting = (db.kasPertemuan||[]).find(x => x.agendaNama === agenda.nama && x.tanggal === agenda.tanggal);
+    const nominalPerMember = meeting ? Number(meeting.nominal||0) : parseMoneyInput(nominalPerMemberInput?.value||0);
+    if (!Number.isFinite(nominalPerMember) || nominalPerMember<=0) return alert("Isi nominal tagihan agenda dengan benar.");
+    if (!meeting) {
+      meeting={agendaNama:agenda.nama,tanggal:agenda.tanggal,nominal:nominalPerMember,anggotaTerdaftar:members.map(m=>({nama:m.nama,kelas:m.kelas||"",divisi:m.divisi||m.jabatan||""})),pembayaran:[],receipt:""};
+      db.kasPertemuan.push(meeting);
+    } else {
+      // Nominal yang sudah tersimpan tidak boleh berubah saat mencatat pembayaran berikutnya.
+      meeting.anggotaTerdaftar=members.map(m=>({nama:m.nama,kelas:m.kelas||"",divisi:m.divisi||m.jabatan||""}));
+      if(!Array.isArray(meeting.pembayaran)) meeting.pembayaran=[];
+    }
+    const alreadyPaid=meeting.pembayaran.filter(p=>String(p.nama).toLowerCase()===String(member.nama).toLowerCase()).reduce((sum,p)=>sum+Number(p.nominal||0),0);
+    const remaining=Math.max(0,nominalPerMember-alreadyPaid);
+    if(remaining<=0) return alert("Pembayaran anggota ini sudah lunas untuk agenda tersebut.");
+    if(paidNominal>remaining) return alert("Nominal melebihi kekurangan anggota: "+rupiah(remaining));
+    const paymentDate=val("p_kas_date")||new Date().toISOString().slice(0,10);
+    const saveRecord = receipt => {
+      meeting.pembayaran.push({nama:member.nama,kelas:member.kelas||"",divisi:member.divisi||member.jabatan||"",nominal:paidNominal,tanggal:paymentDate,receipt:receipt||""});
+      const kasRef=meeting.agendaNama+"|"+meeting.tanggal;
+      let financeRecord=db.pemasukan.find(x=>x.kasRef===kasRef);
+      if(!financeRecord){
+        financeRecord={ket:"Uang Kas · "+agenda.nama,nominal:0,kategori:"Uang Kas",tanggal:agenda.tanggal,agendaNama:agenda.nama,kasRef};
+        db.pemasukan.push(financeRecord);
+      }
+      financeRecord.nominal=Number(financeRecord.nominal||0)+paidNominal;
+      if(receipt) meeting.receipt=receipt;
+      if(save()) render("keuangan");
+    };
+    if (file) {
+      if (!file.type.startsWith("image/")) return alert("Kuitansi harus berupa file gambar.");
+      compressReceiptImage(file, saveRecord);
+    } else saveRecord("");
+    return;
+  }
+  if (category !== "Lainnya") return alert("Pilih kategori pemasukan.");
+  const ket=val("p_ket"), nominal=parseMoneyInput(val("p_nom")), dibayar=parseMoneyInput(val("p_other_paid")), paymentDate=val("p_other_date")||new Date().toISOString().slice(0,10);
+  if (!ket || !Number.isFinite(nominal) || nominal<=0 || !Number.isFinite(dibayar) || dibayar<0 || dibayar>nominal) return alert("Isi keterangan, nominal tagihan, dan nominal dibayar dengan benar. Nominal dibayar tidak boleh melebihi tagihan.");
+  const saveRecord = receipt => {
+    // nominal = uang yang benar-benar masuk agar saldo kas tidak menghitung tagihan yang belum dibayar.
+    db.pemasukan.push({ket,nominal:dibayar,tagihan:nominal,dibayar,kekurangan:Math.max(0,nominal-dibayar),kategori:"Lainnya",receipt:receipt||"",tanggal:paymentDate});
+    if (save()) render("keuangan");
+  };
+  if (file) {
+    if (!file.type.startsWith("image/")) return alert("Kuitansi harus berupa file gambar.");
+    compressReceiptImage(file, saveRecord);
+  } else saveRecord("");
+}
+
+function openCashMemberDetail(index) {
+  window.selectedCashMember = String((window.cashRecapNames || [])[Number(index)] || "");
+  if (!window.selectedCashMember) return;
+  render("keuangan");
+}
+function closeCashMemberDetail() {
+  window.selectedCashMember = "";
+  render("keuangan");
+}
+
+function removeCashPayment(meetingIndex,paymentIndex) {
+  if (!requireAdmin()) return;
+  const meeting=db.kasPertemuan[meetingIndex], payment=meeting?.pembayaran?.[paymentIndex];
+  if (!payment) return;
+  askConfirm("Hapus catatan pembayaran uang kas ini?",()=>{
+    meeting.pembayaran.splice(paymentIndex,1);
+    const financeRecord=db.pemasukan.find(x=>x.kasRef===meeting.agendaNama+"|"+meeting.tanggal);
+    if (financeRecord) financeRecord.nominal=Math.max(0,Number(financeRecord.nominal||0)-Number(payment.nominal||0));
+    if (save()) render("keuangan");
+  });
+}
+
+function removeCashMeeting(index) {
+  if (!requireAdmin()) return;
+  const meeting=db.kasPertemuan[index];
+  if (!meeting) return;
+  askConfirm("Hapus pencatatan uang kas untuk pertemuan ini?",()=>{
+    db.kasPertemuan.splice(index,1);
+    db.pemasukan=db.pemasukan.filter(x=>x.kasRef!==meeting.agendaNama+"|"+meeting.tanggal);
+    if (save()) render("keuangan");
+  });
+}
+
+function updateProkerPJFields() {
+  const jenis = val("pr_pj_jenis");
+  const container = document.getElementById("pr_pj_fields");
+  if (!container) return;
+
+  const divisiOptions = prokerDivisiOptions();
+
+  const divisiSelect = `
+    <label for="pr_pj_divisi">📂 Pilih file daftar program kerja</label>
+    <select id="pr_pj_divisi">
+      <option value="">📂 Pilih file daftar program kerja</option>
+      ${divisiOptions.map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join("")}
+    </select>
+  `;
+
+  if (jenis === "ketuplak") {
+    container.innerHTML = `
+      ${field("👤 Nama Lengkap", "pr_pj_nama", "text", "Masukkan nama ketua pelaksana")}
+      ${field("🏫 Kelas", "pr_pj_kelas", "text", "Masukkan kelas")}
+      ${divisiSelect}
+    `;
+  } else if (jenis === "koordinator") {
+    container.innerHTML = `
+      ${field("👤 Nama Koordinator", "pr_pj_nama", "text", "Masukkan nama koordinator")}
+      ${divisiSelect}
+    `;
+  } else if (jenis === "pj_divisi") {
+    container.innerHTML = `
+      ${field("👤 Nama Penanggung Jawab", "pr_pj_nama", "text", "Masukkan nama penanggung jawab")}
+      ${divisiSelect}
+    `;
+  } else {
+    container.innerHTML = "";
+  }
+}
+
+function toggleProkerDate() {
+  const enabled = document.getElementById("pr_tanggal_on")?.checked ?? true;
+  const wrap = document.getElementById("pr_tanggal_wrap");
+  const input = document.getElementById("pr_tanggal");
+  if (wrap) wrap.style.display = enabled ? "block" : "none";
+  if (input) {
+    input.required = enabled;
+    if (!enabled) input.value = "";
+  }
+}
+
+function prokerDivisiOptions() {
+  // Daftar Proker terpisah dari Struktur. Divisi yang dihapus dari Proker
+  // tetap tersimpan di Struktur dan bisa ditambahkan kembali oleh admin.
+  const fromStructure = Object.entries(STRUCTURE_LABELS)
+    .filter(([key]) => !["pembina", "ketua", "wakil", "sekretaris1", "sekretaris2"].includes(key))
+    .map(([, label]) => label);
+  const hidden = new Set((db.prokerDivisiHidden || []).map(x => String(x).toLocaleLowerCase("id")));
+  return [...new Set([...fromStructure, ...(db.prokerDivisiCustom || [])])]
+    .filter(name => !hidden.has(String(name).toLocaleLowerCase("id")));
+}
+
+function prokerCountdownText(tanggal, enabled, status) {
+  if (status === "Selesai") return "Program kerja telah selesai";
+  if (status !== "Sedang berjalan" || !enabled || !tanggal) return "";
+  const parts = String(tanggal).split("-").map(Number);
+  if (parts.length !== 3 || parts.some(Number.isNaN)) return "";
+  const target = new Date(parts[0], parts[1]-1, parts[2]);
+  const today = new Date(); today.setHours(0,0,0,0);
+  const diff = Math.ceil((target - today) / 86400000);
+  if (diff > 1) return `Hitung mundur: ${diff} hari lagi`;
+  if (diff === 1) return "Hitung mundur: besok";
+  if (diff === 0) return "Hari pelaksanaan: hari ini";
+  return "Tanggal pelaksanaan sudah lewat · proker masih berjalan";
+}
+
+function toggleProkerCountdown() {
+  const dateOn = document.getElementById("pr_tanggal_on")?.checked ?? true;
+  const wrap = document.getElementById("pr_countdown_wrap");
+  const input = document.getElementById("pr_countdown_on");
+  if (wrap) wrap.style.display = dateOn ? "flex" : "none";
+  if (input && !dateOn) input.checked = false;
+}
+
+function addProkerDivision() {
+  if (!requireAdmin()) return;
+  const input = document.getElementById("pr_divisi_baru");
+  const nama = (input?.value || "").trim();
+  if (!nama) return alert("Ketik nama divisi terlebih dahulu.");
+  const exists = prokerDivisiOptions().some(x => x.toLocaleLowerCase("id") === nama.toLocaleLowerCase("id"));
+  if (exists) return alert("Divisi tersebut sudah tersedia.");
+  db.prokerDivisiCustom.push(nama);
+  db.prokerDivisiHidden = db.prokerDivisiHidden.filter(x => x !== nama);
+  if (save()) render("proker");
+}
+
+function openProkerDivision(encoded) {
+  window.prokerDivisionSubpage = decodeURIComponent(encoded);
+  render("proker");
+}
+function closeProkerDivision() {
+  window.prokerDivisionSubpage = "";
+  render("proker");
+}
+
+let prokerEditIndex = null;
+function editProker(index) {
+  if (!requireAdmin()) return;
+  const x = db.proker[Number(index)];
+  if (!x) return;
+  prokerEditIndex = Number(index);
+  document.getElementById("prokerEditModal")?.remove();
+  const overlay = document.createElement("div");
+  overlay.id = "prokerEditModal";
+  overlay.className = "proker-edit-overlay";
+  const dateEnabled = !!x.tanggal;
+  overlay.innerHTML = `
+    <section class="proker-edit-dialog" role="dialog" aria-modal="true" aria-labelledby="prokerEditTitle">
+      <h3 id="prokerEditTitle">Edit Program Kerja</h3>
+      <p class="proker-edit-help">Ubah nama, tanggal pelaksanaan, atau status program kerja.</p>
+      <label for="prokerEditName">Nama Proker</label>
+      <input id="prokerEditName" type="text" maxlength="180" value="${esc(x.nama || "")}" placeholder="Masukkan nama proker">
+      <div class="proker-edit-date-toggle">
+        <label for="prokerEditDateOn">Tanggal pelaksanaan</label>
+        <input id="prokerEditDateOn" type="checkbox" ${dateEnabled ? "checked" : ""} onchange="toggleProkerEditDate()">
+      </div>
+      <div id="prokerEditDateWrap" style="display:${dateEnabled ? "block" : "none"}">
+        <label for="prokerEditDate">Tanggal Pelaksanaan</label>
+        <input id="prokerEditDate" type="date" value="${esc(x.tanggal || "")}" ${dateEnabled ? "required" : ""}>
+      </div>
+      <label for="prokerEditStatus">Status</label>
+      <select id="prokerEditStatus">
+        <option value="Belum dimulai" ${(!x.status || x.status === "Belum dimulai") ? "selected" : ""}>Belum dimulai</option>
+        <option value="Sedang berjalan" ${x.status === "Sedang berjalan" ? "selected" : ""}>Sedang berjalan</option>
+        <option value="Selesai" ${x.status === "Selesai" ? "selected" : ""}>Selesai</option>
+      </select>
+      <div class="proker-edit-actions">
+        <button type="button" class="income-edit-cancel" onclick="closeProkerEdit()">Batal</button>
+        <button type="button" class="proker-edit-save" onclick="saveProkerEdit()">Simpan Perubahan</button>
+      </div>
+    </section>`;
+  overlay.addEventListener("click", event => { if (event.target === overlay) closeProkerEdit(); });
+  document.body.appendChild(overlay);
+  document.getElementById("prokerEditName")?.focus();
+}
+function toggleProkerEditDate() {
+  const enabled = document.getElementById("prokerEditDateOn")?.checked ?? false;
+  const wrap = document.getElementById("prokerEditDateWrap");
+  const input = document.getElementById("prokerEditDate");
+  if (wrap) wrap.style.display = enabled ? "block" : "none";
+  if (input) {
+    input.required = enabled;
+    if (!enabled) input.value = "";
+  }
+}
+function closeProkerEdit() {
+  document.getElementById("prokerEditModal")?.remove();
+  prokerEditIndex = null;
+}
+function saveProkerEdit() {
+  if (!requireAdmin()) return;
+  const x = db.proker[Number(prokerEditIndex)];
+  if (!x) return closeProkerEdit();
+  const nama = document.getElementById("prokerEditName")?.value.trim() || "";
+  const dateEnabled = document.getElementById("prokerEditDateOn")?.checked ?? false;
+  const tanggal = dateEnabled ? (document.getElementById("prokerEditDate")?.value || "") : "";
+  const status = document.getElementById("prokerEditStatus")?.value || "Belum dimulai";
+  if (!nama) return alert("Nama program kerja tidak boleh kosong.");
+  if (dateEnabled && !tanggal) return alert("Isi tanggal pelaksanaan atau matikan pilihan tanggal.");
+  x.nama = nama;
+  x.tanggal = tanggal;
+  x.status = status;
+  if (!dateEnabled) x.hitungMundur = false;
+  closeProkerEdit();
+  if (save()) render("proker");
+}
+
+function hideProkerDivision(encoded) {
+  if (!requireAdmin()) return;
+  const divisi = decodeURIComponent(encoded);
+  askConfirm(`Hapus ${divisi} dari daftar Program Kerja? Data di menu Struktur dan proker yang sudah tersimpan tidak dihapus. Divisi bisa ditambahkan kembali melalui kolom Tambah divisi Proker.`, () => {
+    if (!db.prokerDivisiHidden.includes(divisi)) db.prokerDivisiHidden.push(divisi);
+    if (window.prokerDivisionSubpage === divisi) window.prokerDivisionSubpage = "";
+    if (save()) render("proker");
+  });
+}
+
+function restoreProkerDivision(encoded) {
+  if (!requireAdmin()) return;
+  const divisi = decodeURIComponent(encoded);
+  db.prokerDivisiHidden = db.prokerDivisiHidden.filter(x => x !== divisi);
+  if (save()) render("proker");
+}
+
+function addProker() {
+  if (!requireAdmin()) return;
+  const nama = val("pr_nama");
+  const kategori = val("pr_kategori");
+  const tanggalAktif = document.getElementById("pr_tanggal_on")?.checked ?? true;
+  const tanggal = tanggalAktif ? val("pr_tanggal") : "";
+  const hitungMundur = tanggalAktif && (document.getElementById("pr_countdown_on")?.checked ?? false);
+  const desc = val("pr_desc");
+  const status = val("pr_status");
+  const jenisPJ = val("pr_pj_jenis");
+  const namaPJ = document.getElementById("pr_pj_nama")?.value.trim() || "";
+  const kelasPJ = document.getElementById("pr_pj_kelas")?.value.trim() || "";
+  const divisiPJ = document.getElementById("pr_pj_divisi")?.value || "";
+
+  if (!nama || !kategori || (tanggalAktif && !tanggal) || !jenisPJ || !namaPJ || !divisiPJ) {
+    return alert("Lengkapi nama proker, kategori, penanggung jawab, dan tanggal jika diaktifkan.");
+  }
+  if (jenisPJ === "ketuplak" && !kelasPJ) return alert("Isi kelas ketua pelaksana.");
+
+  const jenisLabel = {
+    ketuplak: "Ketua Pelaksana (Ketuplak)",
+    koordinator: "Koordinator Divisi",
+    pj_divisi: "Penanggung Jawab Divisi"
+  }[jenisPJ];
+
+  db.proker.push({
+    nama, kategori, tanggal, hitungMundur, desc, status,
+    penanggungJawab: { jenis: jenisPJ, jenisLabel, nama: namaPJ, kelas: kelasPJ, divisi: divisiPJ }
+  });
+  if (save()) render("proker");
+}
+
+function isAmalPiketType(value) {
+  const normalized=String(value||"").toLowerCase().replace(/[’‘`´]/g,"'").replace(/\s+/g," ").trim();
+  return normalized==="amal jumat" || normalized==="amal ta'ziah" || normalized==="amal taziah" || normalized==="amal ta'ziyah" || normalized==="amal taziyah";
+}
+function piketShownStatus(status, jenis) {
+  return jenis==="Piket MBG" && status==="Izin Telat" ? "Alfa" : status;
+}
+function piketStatusIcon(status, jenis) {
+  const shown=piketShownStatus(status,jenis);
+  return shown==="Hadir"?"🟢":shown==="Izin"?"🟡":shown==="Izin Telat"?"🟠":"⚫";
+}
+function splitPiketNames(value) {
+  return String(value||"").split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean);
+}
+function piketMultiNameField(id, placeholder, helpText="Ketik beberapa huruf, pilih nama dari daftar, lalu ketik lagi untuk menambahkan nama berikutnya."){
+  return `<div class="piket-name-picker" id="${id}_picker" data-target="${id}">
+    <div class="piket-name-chips" id="${id}_chips"></div>
+    <div class="piket-name-search-wrap">
+      <input id="${id}_search" type="text" autocomplete="off" placeholder="${esc(placeholder)}" onfocus="showPiketNameSuggestions('${id}')" oninput="showPiketNameSuggestions('${id}')" onkeydown="handlePiketNameKey(event,'${id}')" onblur="setTimeout(()=>hidePiketNameSuggestions('${id}'),180)">
+      <div class="piket-name-suggestions hidden" id="${id}_suggestions"></div>
+    </div>
+    <small class="muted">${esc(helpText)}</small>
+    <textarea id="${id}" class="hidden" aria-hidden="true"></textarea>
+  </div>`;
+}
+function getPiketSelectedNames(id){return splitPiketNames(document.getElementById(id)?.value||"");}
+function syncPiketNameField(id,names){
+  const unique=[]; const seen=new Set();
+  names.forEach(n=>{const clean=String(n||"").trim();const key=clean.toLocaleLowerCase("id");if(clean&&!seen.has(key)){seen.add(key);unique.push(clean);}});
+  const hidden=document.getElementById(id);if(hidden)hidden.value=unique.join("\n");
+  const chips=document.getElementById(id+"_chips");if(chips)chips.innerHTML=unique.map((name,i)=>`<span class="piket-name-chip">${esc(name)}<button type="button" aria-label="Hapus ${esc(name)}" onclick="removePiketName('${id}',${i})">×</button></span>`).join("");
+}
+function addPiketName(id,name){
+  const clean=String(name||"").trim();if(!clean)return;
+  syncPiketNameField(id,[...getPiketSelectedNames(id),clean]);
+  const input=document.getElementById(id+"_search");if(input){input.value="";input.focus();}
+  hidePiketNameSuggestions(id);
+}
+function removePiketName(id,index){const names=getPiketSelectedNames(id);names.splice(index,1);syncPiketNameField(id,names);}
+function showPiketNameSuggestions(id){
+  const input=document.getElementById(id+"_search"),box=document.getElementById(id+"_suggestions");if(!input||!box)return;
+  const query=input.value.trim().toLocaleLowerCase("id"),selected=new Set(getPiketSelectedNames(id).map(n=>n.toLocaleLowerCase("id")));
+  if(!query){box.classList.add("hidden");box.innerHTML="";return;}
+  const matches=getOsisMembers().map(m=>String(m.nama||"").trim()).filter(Boolean)
+    .filter(n=>n.toLocaleLowerCase("id").includes(query)&&!selected.has(n.toLocaleLowerCase("id")))
+    .sort((a,b)=>Number(!a.toLocaleLowerCase("id").startsWith(query))-Number(!b.toLocaleLowerCase("id").startsWith(query))||a.localeCompare(b,"id")).slice(0,10);
+  box.innerHTML=matches.map(n=>`<button type="button" data-name="${esc(n)}" onmousedown="event.preventDefault();addPiketName('${id}',this.dataset.name)">👤 ${esc(n)}</button>`).join("");
+  box.classList.toggle("hidden",!matches.length);
+}
+function hidePiketNameSuggestions(id){document.getElementById(id+"_suggestions")?.classList.add("hidden");}
+function handlePiketNameKey(event,id){
+  if(event.key==="Enter"||event.key===","){
+    event.preventDefault();const input=event.target,box=document.getElementById(id+"_suggestions"),first=box?.querySelector("button[data-name]"),value=input.value.trim();
+    if(first&&!box.classList.contains("hidden"))addPiketName(id,first.dataset.name);else if(value)addPiketName(id,value);
+  } else if(event.key==="Backspace"&&!event.target.value){const names=getPiketSelectedNames(id);if(names.length)removePiketName(id,names.length-1);}
+}
+function updatePiketForm(){
+  const jenis=val("pj_jenis");
+  const isTangga=jenis==="Piket Tangga";
+  const isAmal=isAmalPiketType(jenis);
+  const isMbg=jenis==="Piket MBG";
+  const isRuang=jenis==="Piket Ruangan OSIS";
+  ["pj_tangga_fields","pj_common_petugas","pj_cadangan_wrap"].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display="none";});
+  const sesiWrap=document.getElementById("pj_sesi_wrap");
+  if(sesiWrap)sesiWrap.style.display=isRuang?"none":"block";
+  const commonLocation=document.getElementById("pj_common_location");
+  if(commonLocation)commonLocation.style.display="none";
+  if(isTangga){
+    const tangga=document.getElementById("pj_tangga_fields"); if(tangga)tangga.style.display="block";
+  } else {
+    const commonPetugas=document.getElementById("pj_common_petugas");
+    if(commonPetugas)commonPetugas.style.display="block";
+    const cadangan=document.getElementById("pj_cadangan_wrap");
+    if(cadangan)cadangan.style.display=isAmal?"block":"none";
+  }
+  const label=document.getElementById("pj_petugas_label");
+  if(label) label.textContent=isAmal?"👥 Nama Petugas Utama":"👥 Nama Petugas";
+}
+async function addPiketJadwal() {
+  if (!requireAdmin()) return;
+  const jenis=val("pj_jenis"), tanggal=val("pj_tanggal"), sesi=jenis==="Piket Ruangan OSIS"?"":val("pj_sesi"), keterangan=val("pj_keterangan");
+  if(!jenis||!tanggal||(jenis!=="Piket Ruangan OSIS"&&!sesi)) return alert("Isi jenis piket, tanggal, dan waktu/sesi.");
+  let jadwal={id:"piket_"+Date.now(),jenis,tanggal,sesi,keterangan,petugas:[],cadangan:[]};
+  if(jenis==="Piket Tangga"){
+    jadwal.lokasi1=val("pj_lokasi1"); jadwal.petugas1=splitPiketNames(val("pj_petugas1"));
+    jadwal.lokasi2=val("pj_lokasi2"); jadwal.petugas2=splitPiketNames(val("pj_petugas2"));
+    jadwal.lokasi=jadwal.lokasi1+" / "+jadwal.lokasi2;
+    if(!jadwal.lokasi1||!jadwal.lokasi2||!jadwal.petugas1.length||!jadwal.petugas2.length) return alert("Isi dua lokasi dan nama petugas untuk masing-masing lokasi tangga.");
+    jadwal.petugas=[...jadwal.petugas1,...jadwal.petugas2];
+  }else{
+    jadwal.petugas=splitPiketNames(val("pj_petugas"));
+    jadwal.cadangan=isAmalPiketType(jenis)?splitPiketNames(val("pj_cadangan")):[];
+    if(!jadwal.petugas.length) return alert("Masukkan minimal satu nama petugas.");
+    if(isAmalPiketType(jenis)&&!jadwal.cadangan.length) return alert("Isi nama petugas cadangan.");
+  }
+  db.piketJadwal.push(jadwal);
+  if(await savePiketWithPhotoCompression()){alert("Jadwal piket berhasil ditambahkan.");render("dokumentasi");}
+}
+function updatePiketAttendanceNames(){
+  const select=document.getElementById("pa_jadwal"), target=document.getElementById("pa_nama"), loc=document.getElementById("pa_lokasi_tangga");
+  if(!select||!target)return;
+  const jadwal=db.piketJadwal.find(j=>String(j.id)===String(select.value));
+  let names=jadwal?(jadwal.jenis==="Piket Tangga"?[...(jadwal.petugas1||[]),...(jadwal.petugas2||[])]:[...(jadwal.petugas||[]),...(jadwal.cadangan||[])]):[];
+  target.innerHTML='<option value="">Pilih nama sesuai jadwal piket</option>'+names.map(n=>{const rec=(db.absensiPiket||[]).find(a=>a.jadwalId===jadwal?.id&&String(a.nama||"").toLowerCase()===String(n).toLowerCase());const isBackup=(jadwal?.cadangan||[]).includes(n);const shown=piketShownStatus(rec?.status,jadwal?.jenis);const completed=shown==="Hadir";const suffix=completed?" (sudah menjalankan tugasnya)":shown==="Izin Telat"?" (izin telat)":shown==="Izin"?` (izin: ${rec.alasan||"tanpa keterangan"})`:isBackup?" · Cadangan":" · Petugas";const cls=completed?"piket-replacement-used piket-completed":shown==="Izin"?"piket-absent":shown==="Izin Telat"?"piket-late":isBackup?"piket-backup":"piket-present";return `<option value="${esc(n)}" ${completed?'disabled':''} class="${cls}">${esc(n)}${suffix}</option>`;}).join("");
+  if(loc){loc.style.display=jadwal?.jenis==="Piket Tangga"?"block":"none";loc.innerHTML=jadwal?.jenis==="Piket Tangga"?`<label for="pa_lokasi">Pilih lokasi</label><select id="pa_lokasi"><option value="1">${esc(jadwal.lokasi1||"Lokasi 1")}</option><option value="2">${esc(jadwal.lokasi2||"Lokasi 2")}</option></select>`:"";}
+  const status=document.getElementById("pa_status");
+  if(status){status.innerHTML='<option value="Hadir">Hadir</option><option value="Izin">Izin</option>'+(jadwal?.jenis==="Piket MBG"?"":'<option value="Izin Telat">Izin Telat</option>');}
+  const backupSelect=document.getElementById("pa_pengganti");
+  if(backupSelect){
+    const used=new Set((db.absensiPiket||[]).filter(a=>a.jadwalId===jadwal?.id&&a.status==="Izin"&&a.pengganti).map(a=>String(a.pengganti).toLowerCase()));
+    backupSelect.innerHTML='<option value="">Pilih cadangan</option>'+(jadwal?.cadangan||[]).map(n=>{const isUsed=used.has(String(n).toLowerCase());return `<option value="${esc(n)}" ${isUsed?"disabled class=\"piket-replacement-used\"":""}>${esc(n)}${isUsed?" · Sudah menggantikan":""}</option>`;}).join("");
+  }
+  updatePiketStatusFields();
+}
+function updatePiketReplacementOptions(){
+  const idx=val("pa_jadwal"), jadwal=db.piketJadwal.find(j=>String(j.id)===String(idx)), backupSelect=document.getElementById("pa_pengganti");
+  if(!backupSelect||!jadwal)return;
+  const currentName=String(val("pa_nama")||"").toLowerCase();
+  const old=backupSelect.value;
+  const used=new Set((db.absensiPiket||[]).filter(a=>a.jadwalId===jadwal.id&&a.status==="Izin"&&a.pengganti&&String(a.nama).toLowerCase()!==currentName).map(a=>String(a.pengganti).toLowerCase()));
+  backupSelect.innerHTML='<option value="">Pilih cadangan</option>'+(jadwal.cadangan||[]).map(n=>{const isUsed=used.has(String(n).toLowerCase());return `<option value="${esc(n)}" ${isUsed?"disabled class=\"piket-replacement-used\"":""}>${esc(n)}${isUsed?" · Sudah menggantikan":""}</option>`;}).join("");
+  if(old&&!used.has(old.toLowerCase()))backupSelect.value=old;
+}
+function updatePiketStatusFields(){
+  const status=val("pa_status"), wrap=document.getElementById("pa_foto_wrap");
+  const idx=val("pa_jadwal"), jadwal=db.piketJadwal.find(j=>String(j.id)===String(idx)), repl=document.getElementById("pa_replacement_wrap");
+  const reason=document.getElementById("pa_alasan_wrap");
+  const isAmal=isAmalPiketType(jadwal?.jenis);
+  const isAmalLeave=status==="Izin"&&isAmal;
+  if(reason) reason.style.display=(status==="Izin"||status==="Izin Telat")?"block":"none";
+  if(repl) repl.style.display=isAmalLeave?"block":"none";
+  const file=document.getElementById("pa_foto");
+  if(wrap){
+    wrap.querySelector("label").textContent=status==="Hadir"?"📸 Foto bukti bahwa kamu sudah menjalankan tugasmu (wajib)":status==="Izin Telat"?(isAmal?"📸 Foto bukti chat kamu sudah konfirmasi kepada koordinator/penanggung jawab rohani (wajib)":"📸 Foto bukti bahwa kamu sudah konfirmasi kepada koordinator/penanggung jawab kedisiplinan (wajib)"):(isAmal?"📸 Foto Bukti (opsional saat izin)":"📸 Foto bukti chat kamu sudah konfirmasi kepada koordinator/penanggung jawab kedisiplinan (wajib)");
+    wrap.style.display=isAmalLeave?"none":"block";
+  }
+  if(file)file.required=status==="Hadir"||status==="Izin Telat"||(status==="Izin"&&!isAmal);
+  ["pa_foto_koordinator","pa_foto_cadangan"].forEach(id=>{const el=document.getElementById(id);if(el)el.required=isAmalLeave;});
+}
+function sendReplacementWA(){
+  const idx=val("pa_jadwal"), jadwal=db.piketJadwal.find(j=>String(j.id)===String(idx)), nama=val("pa_nama"), replacement=val("pa_pengganti");
+  if(!jadwal||!nama||!replacement)return alert("Pilih jadwal, petugas utama, dan nama cadangan.");
+  const msg=`Assalamu'alaikum, ${replacement}. ${nama} izin tidak dapat bertugas untuk ${jadwal.jenis} tanggal ${jadwal.tanggal}. Apakah kamu bersedia menggantikan? Mohon konfirmasi.`;
+  window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank");
+}
+async function compressPiketPhoto(file){
+  if(!file) return "";
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onerror=()=>reject(new Error("Foto tidak dapat dibaca."));
+    reader.onload=()=>{
+      const img=new Image();
+      img.onerror=()=>reject(new Error("Format foto tidak dapat diproses."));
+      img.onload=()=>{
+        const maxSide=720, scale=Math.min(1,maxSide/Math.max(img.width,img.height));
+        const canvas=document.createElement("canvas");
+        canvas.width=Math.max(1,Math.round(img.width*scale));
+        canvas.height=Math.max(1,Math.round(img.height*scale));
+        const ctx=canvas.getContext("2d");
+        if(!ctx)return reject(new Error("Browser tidak mendukung kompresi foto."));
+        ctx.drawImage(img,0,0,canvas.width,canvas.height);
+        // JPEG quality is reduced to keep browser storage usage small.
+        resolve(canvas.toDataURL("image/jpeg",0.34));
+      };
+      img.src=String(reader.result||"");
+    };
+    reader.readAsDataURL(file);
+  });
+}
+async function compressStoredPhoto(dataUrl){
+  if(typeof dataUrl!=="string"||!dataUrl.startsWith("data:image/"))return dataUrl;
+  return new Promise(resolve=>{
+    const img=new Image();
+    img.onload=()=>{
+      const maxSide=420, scale=Math.min(1,maxSide/Math.max(img.width,img.height));
+      const canvas=document.createElement("canvas");
+      canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));
+      const ctx=canvas.getContext("2d");
+      if(!ctx)return resolve(dataUrl);
+      ctx.drawImage(img,0,0,canvas.width,canvas.height);
+      try{resolve(canvas.toDataURL("image/jpeg",0.30));}catch(e){resolve(dataUrl);}
+    };
+    img.onerror=()=>resolve(dataUrl);img.src=dataUrl;
+  });
+}
+async function savePiketWithPhotoCompression(){
+  try{localStorage.setItem(STORAGE,JSON.stringify(db));syncDataToSupabase();return true;}catch(firstError){}
+  // Jika kuota browser hampir penuh, kecilkan foto-foto bukti lama secara
+  // otomatis tanpa menghapus catatan atau riwayat absensi.
+  const seen=new WeakSet();
+  async function shrink(value){
+    if(!value||typeof value!=="object")return;
+    if(seen.has(value))return;seen.add(value);
+    if(Array.isArray(value)){for(let i=0;i<value.length;i++){if(typeof value[i]==="string"&&value[i].startsWith("data:image/"))value[i]=await compressStoredPhoto(value[i]);else await shrink(value[i]);}return;}
+    for(const key of Object.keys(value)){if(typeof value[key]==="string"&&value[key].startsWith("data:image/"))value[key]=await compressStoredPhoto(value[key]);else await shrink(value[key]);}
+  }
+  await shrink(db);
+  try{localStorage.setItem(STORAGE,JSON.stringify(db));syncDataToSupabase();return true;}
+  catch(error){alert("Penyimpanan browser masih penuh. Foto sudah diperkecil, tetapi data belum berhasil disimpan. Ekspor/cadangkan data terlebih dahulu atau kosongkan ruang browser tanpa menghapus data OSIS.");return false;}
+}
+function closePiketThanks(){document.getElementById("piketThanksOverlay")?.classList.remove("show");}
+function showPiketThanks(jenis){const overlay=document.getElementById("piketThanksOverlay"),message=document.getElementById("piketThanksMessage");if(!overlay||!message)return;message.textContent=`Terima kasih sudah menjalankan kewajiban dalam melakukan ${jenis}. Terus semangat OSIS 26/27 dalam menjalankan tugasnya!`;overlay.classList.add("show");playUiSound("success");}
+async function addPiketAbsensi(){
+  const idx=val("pa_jadwal"), nama=val("pa_nama"), status=val("pa_status"), alasan=val("pa_alasan"), jadwal=db.piketJadwal.find(j=>String(j.id)===String(idx));
+  const file=document.getElementById("pa_foto")?.files?.[0];
+  const coordinatorFile=document.getElementById("pa_foto_koordinator")?.files?.[0];
+  const backupFile=document.getElementById("pa_foto_cadangan")?.files?.[0];
+  if(idx===""||!jadwal||!nama||!status)return alert("Pilih jadwal, nama, dan status kehadiran.");
+  if(jadwal.jenis==="Piket MBG"&&status==="Izin Telat")return alert("Piket MBG hanya menggunakan status Hadir, Izin, dan Alfa.");
+  if((status==="Izin"||status==="Izin Telat")&&!alasan)return alert("Isi alasan jika memilih izin atau izin telat.");
+  const isAmal=isAmalPiketType(jadwal.jenis);
+  const confirmCoordinator=!!document.getElementById("pa_confirm_coordinator")?.checked;
+  const confirmBackup=!!document.getElementById("pa_confirm_backup")?.checked;
+  if((status==="Hadir"||status==="Izin Telat")&&!file)return alert("Foto bukti wajib diunggah untuk status Hadir dan Izin Telat.");
+  if(status==="Izin"&&isAmal&&(!confirmCoordinator||!confirmBackup))return alert("Centang kedua konfirmasi terlebih dahulu.");
+  if(status==="Izin"&&isAmal&&(!coordinatorFile||!backupFile))return alert("Unggah kedua foto bukti chat: konfirmasi kepada koordinator dan petugas cadangan.");
+  if([file,coordinatorFile,backupFile].some(f=>f&&!f.type.startsWith("image/")))return alert("File bukti harus berupa gambar.");
+  let foto="", fotoKonfirmasiKoordinator="", fotoKonfirmasiCadangan="";
+  try{
+    if(file)foto=await compressPiketPhoto(file);
+    if(status==="Izin"&&isAmal){
+      fotoKonfirmasiKoordinator=await compressPiketPhoto(coordinatorFile);
+      fotoKonfirmasiCadangan=await compressPiketPhoto(backupFile);
+    }
+  }catch(error){return alert(error.message||"Foto gagal diproses.");}
+  const replacement=val("pa_pengganti");
+  if(status==="Izin"&&isAmal&&!replacement)return alert("Pilih petugas cadangan yang sudah bersedia menggantikan.");
+  if(status==="Izin"&&isAmal&&!jadwal.cadangan.includes(replacement))return alert("Pengganti harus dipilih dari daftar petugas cadangan.");
+  if(status==="Izin"&&isAmal&&(db.absensiPiket||[]).some(a=>a.jadwalId===jadwal.id&&a.nama.toLowerCase()!==nama.toLowerCase()&&String(a.pengganti||"").toLowerCase()===replacement.toLowerCase()))return alert("Petugas cadangan ini sudah menggantikan anggota lain. Pilih cadangan yang berbeda.");
+  const key=jadwal.id+"|"+nama.toLowerCase(), old=db.absensiPiket.find(x=>x.jadwalId+"|"+String(x.nama).toLowerCase()===key);
+  const stamp=new Date().toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"});
+  // Simpan setiap perubahan sebagai catatan terpisah; status terbaru tidak
+  // menggantikan riwayat sebelumnya (misalnya Izin Telat lalu Hadir).
+  const history=old&&Array.isArray(old.riwayat)?old.riwayat.map(h=>({...h})):[];
+  if(old && (!history.length || !history.some(h=>h.status===old.status && h.waktu===old.waktu))){
+    history.push({status:old.status,waktu:old.waktu||"-",alasan:old.alasan||"",foto:old.foto||"",fotoKonfirmasi:old.fotoKonfirmasi||"",fotoKonfirmasiKoordinator:old.fotoKonfirmasiKoordinator||"",fotoKonfirmasiCadangan:old.fotoKonfirmasiCadangan||"",konfirmasiKoordinator:!!old.konfirmasiKoordinator,konfirmasiCadangan:!!old.konfirmasiCadangan});
+  }
+  history.push({status,waktu:stamp,alasan:status==="Hadir"?"":alasan,foto,fotoKonfirmasi:status==="Izin"&&isAmal?fotoKonfirmasiKoordinator:"",fotoKonfirmasiKoordinator:status==="Izin"&&isAmal?fotoKonfirmasiKoordinator:"",fotoKonfirmasiCadangan:status==="Izin"&&isAmal?fotoKonfirmasiCadangan:"",konfirmasiKoordinator:status==="Izin"&&isAmal?confirmCoordinator:false,konfirmasiCadangan:status==="Izin"&&isAmal?confirmBackup:false});
+  const record={jadwalId:jadwal.id,jenis:jadwal.jenis,tanggal:jadwal.tanggal,sesi:jadwal.sesi,nama,status,alasan:status==="Hadir"?"":alasan,lokasi:jadwal.jenis==="Piket Tangga"?(val("pa_lokasi")==="2"?jadwal.lokasi2:jadwal.lokasi1):"",pengganti:status==="Izin"&&isAmal?replacement:"",foto,fotoKonfirmasi:status==="Izin"&&isAmal?fotoKonfirmasiKoordinator:"",fotoKonfirmasiKoordinator:status==="Izin"&&isAmal?fotoKonfirmasiKoordinator:"",fotoKonfirmasiCadangan:status==="Izin"&&isAmal?fotoKonfirmasiCadangan:"",konfirmasiKoordinator:status==="Izin"&&isAmal?confirmCoordinator:false,konfirmasiCadangan:status==="Izin"&&isAmal?confirmBackup:false,waktu:stamp,riwayat:history};
+  const existing=db.absensiPiket.findIndex(x=>x.jadwalId+"|"+String(x.nama).toLowerCase()===key);
+  if(existing>=0)db.absensiPiket[existing]=record;else db.absensiPiket.push(record);
+  if(await savePiketWithPhotoCompression()){render("dokumentasi");if(status==="Hadir")showPiketThanks(jadwal.jenis);else alert("Absensi tersimpan dengan waktu "+stamp);}
+}
+function piketCompletionInputId(id){return "piket_finish_photo_"+String(id||"").replace(/[^a-zA-Z0-9_-]/g,"_");}
+async function confirmPiketFinished(encodedId){
+  const id=decodeURIComponent(encodedId||"");
+  const jadwal=(db.piketJadwal||[]).find(j=>String(j.id)===id);
+  if(!jadwal)return alert("Jadwal piket tidak ditemukan. Muat ulang halaman lalu coba lagi.");
+  if(jadwal.selesaiDikonfirmasi)return alert("Piket ini sudah dikonfirmasi selesai.");
+  const input=document.getElementById(piketCompletionInputId(id));
+  const file=input?.files?.[0];
+  let foto="";
+  if(file){
+    if(!file.type.startsWith("image/"))return alert("File bukti harus berupa gambar.");
+    try{foto=await compressPiketPhoto(file);}catch(error){return alert(error.message||"Foto bukti gagal diproses.");}
+  }
+  jadwal.selesaiDikonfirmasi=true;
+  jadwal.fotoBuktiSelesai=foto;
+  jadwal.waktuKonfirmasiSelesai=new Date().toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"});
+  if(await savePiketWithPhotoCompression()){
+    render("dokumentasi");
+    alert(jadwal.jenis+" berhasil dikonfirmasi selesai. Jadwal dan historisnya disembunyikan, tetapi rekap anggota tetap tersimpan.");
+  }else{
+    jadwal.selesaiDikonfirmasi=false;jadwal.fotoBuktiSelesai="";jadwal.waktuKonfirmasiSelesai="";
+  }
+}
+function openPiketPerson(name){
+  const target=String(name||"").trim();
+  if(!target)return;
+  window.piketSubpage=target;
+  render("dokumentasi");
+  document.getElementById("content")?.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function closePiketPerson(){window.piketSubpage="";render("dokumentasi");}
+function addDokumentasiPiket() {
+  if (!requireAdmin()) return;
+  const jenis = val("pk_jenis"), tanggal = val("pk_tanggal"), lokasi = val("pk_lokasi"), keterangan = val("pk_keterangan");
+  const file = document.getElementById("pk_foto")?.files?.[0];
+  if (!jenis || !tanggal || !lokasi || !keterangan || !file) return alert("Lengkapi jenis piket, tanggal, lokasi, keterangan, dan foto bukti.");
+  if (!file.type.startsWith("image/")) return alert("File bukti harus berupa gambar.");
+  if (file.size > 1024 * 1024) return alert("Ukuran foto maksimal 1 MB. Silakan pilih foto yang lebih kecil.");
+  const reader = new FileReader();
+  reader.onload = function() {
+    if (!Array.isArray(db.pengumuman)) db.pengumuman = [];
+    db.pengumuman.push({jenis,tanggal,lokasi,keterangan,foto:String(reader.result||"")});
+    if (save()) { alert("Dokumentasi piket berhasil disimpan."); render("dokumentasi"); }
+  };
+  reader.onerror = function() { alert("Foto gagal dibaca. Silakan coba lagi."); };
+  reader.readAsDataURL(file);
+}
+
+function addAgenda() {
+  if (!requireAdmin()) return;
+  const kategori = val("ag_kategori");
+  const nama = val("ag_nama");
+  const tanggal = val("ag_tgl");
+  const waktu = val("ag_waktu");
+  const lokasi = val("ag_lokasi");
+  const ket = val("ag_ket");
+
+  if (!kategori || !nama || !tanggal || !waktu || !lokasi) {
+    return alert("Lengkapi kategori, nama kegiatan, tanggal, waktu, dan lokasi agenda.");
+  }
+  if (!Array.isArray(db.agenda)) db.agenda = [];
+  db.agenda.push({ kategori, nama, tanggal, waktu, lokasi, ket });
+  if (save()) {
+    alert("Agenda berhasil ditambahkan.");
+    render("agenda");
+  }
+}
+
+function confirmAgendaFinished(index) {
+  if (!requireAdmin()) return;
+  const agenda = (db.agenda || [])[Number(index)];
+  if (!agenda) return alert("Agenda tidak ditemukan.");
+  if (agenda.selesaiDikonfirmasi) return alert("Agenda ini sudah dikonfirmasi selesai.");
+  askConfirm(`Konfirmasi bahwa kegiatan "${agenda.nama || "Agenda"}" telah selesai dilaksanakan?`, () => {
+    agenda.selesaiDikonfirmasi = true;
+    agenda.waktuKonfirmasiSelesai = new Date().toLocaleString("id-ID", {dateStyle:"medium", timeStyle:"short"});
+    if (save()) {
+      render("agenda");
+      alert("Agenda berhasil dikonfirmasi selesai.");
+    } else {
+      agenda.selesaiDikonfirmasi = false;
+      delete agenda.waktuKonfirmasiSelesai;
+    }
+  }, {title:"Konfirmasi Agenda Selesai", confirmText:"Ya, Konfirmasi", positive:true});
+}
+
+function getOsisMembers() {
+  const map=new Map();
+  const pembinaNames=new Set((db.pengurusStruktur||[]).filter(a=>String(a.jabatan||"").toLowerCase()==="pembina").map(a=>String(a.nama||"").toLowerCase()));
+  (db.anggota||[]).forEach(a=>{ if(a.nama && !pembinaNames.has(String(a.nama).toLowerCase())) map.set(String(a.nama).toLowerCase(),{nama:a.nama,kelas:a.kelas||"",divisi:a.divisi||a.jabatan||"",jabatan:a.jabatan||""}); });
+  (db.pengurusStruktur||[]).forEach(a=>{ if(a.nama && String(a.jabatan||"").toLowerCase()!=="pembina" && !map.has(String(a.nama).toLowerCase())) map.set(String(a.nama).toLowerCase(),{nama:a.nama,kelas:a.kelas||"",divisi:a.divisi||a.jabatan||"",jabatan:a.jabatan||""}); });
+  return [...map.values()];
+}
+function attendanceAgendaKey(agenda) {
+  return [agenda?.kategori||"Internal",agenda?.nama||"",agenda?.tanggal||""].join("|").toLowerCase();
+}
+const ABSENSI_DIVISI_EVENT = [
+  "Ketua Pelaksana (Ketuplak)", "Wakil Ketua Pelaksana (Waketuplak)",
+  "Sekretaris", "Penanggung Jawab Sekretaris", "Bendahara", "Penanggung Jawab Bendahara",
+  "Acara", "Penanggung Jawab Acara", "Perkab", "Penanggung Jawab Perkab",
+  "Konsumsi", "Penanggung Jawab Konsumsi", "Keamanan", "Penanggung Jawab Keamanan",
+  "Humas", "Penanggung Jawab Humas", "Media", "Penanggung Jawab Media",
+  "Medis", "Penanggung Jawab Medis"
+];
+function attendanceMembers() { return getOsisMembers(); }
+function findAttendanceMember(name) {
+  const needle=String(name||"").trim().toLowerCase();
+  return attendanceMembers().find(m=>String(m.nama||"").trim().toLowerCase()===needle) || null;
+}
+function updateAttendanceAgenda() {
+  const agendaValue=val("ab_agenda");
+  const memberWrap=document.getElementById("ab_member_wrap");
+  const divWrap=document.getElementById("ab_divisi_wrap");
+  const statusWrap=document.getElementById("ab_status_wrap");
+  if(!memberWrap||!divWrap||!statusWrap) return;
+  if(agendaValue==="harian"){
+    memberWrap.innerHTML=`<label for="ab_nama">👤 Nama</label><input id="ab_nama" type="text" placeholder="Ketik nama anggota" list="ab_member_list" autocomplete="off" oninput="updateAttendanceMemberClass()"><datalist id="ab_member_list">${attendanceMembers().map(a=>`<option value="${esc(a.nama)}"></option>`).join("")}</datalist><p id="ab_member_class" class="muted">Nama dan kelas diketik manual. Jika nama cocok dengan Struktur/Anggota, kelas akan terisi otomatis.</p><label for="ab_kelas">🏫 Kelas</label><input id="ab_kelas" type="text" placeholder="Ketik kelas">`;
+    divWrap.innerHTML="";
+    statusWrap.innerHTML=`<label for="ab_status">✅ Status Kehadiran</label><select id="ab_status" onchange="updateAttendanceStatus()"><option value="">Pilih status</option><option>Hadir</option><option>Izin</option></select><p class="muted">Alfa dihitung otomatis untuk anggota terdaftar yang tidak dicatat Hadir atau Izin pada tanggal tersebut.</p>`;
+    const dateWrap=document.getElementById("ab_date_wrap");
+    if(dateWrap) dateWrap.innerHTML=`<label for="ab_tanggal">📆 Tanggal Absensi Harian</label><input id="ab_tanggal" type="date" value="${new Date().toISOString().slice(0,10)}">`;
+  } else {
+    const agenda=agendaValue===""?null:db.agenda[Number(agendaValue)];
+    if(!agenda){
+      memberWrap.innerHTML='<label for="ab_nama">👤 Nama Anggota</label><input id="ab_nama" type="text" placeholder="Pilih agenda dahulu" disabled>';
+      divWrap.innerHTML=""; statusWrap.innerHTML="";
+      const dateWrap=document.getElementById("ab_date_wrap"); if(dateWrap) dateWrap.innerHTML="";
+      document.getElementById("ab_alasan_wrap").innerHTML="";
+      return;
+    }
+    const members=attendanceMembers();
+    memberWrap.innerHTML=`<label for="ab_nama">👤 Nama Anggota · ${esc(agenda.kategori||"Internal")}</label><input id="ab_nama" type="text" placeholder="Ketik nama anggota" list="ab_member_list" autocomplete="off" oninput="updateAttendanceMemberClass()"><datalist id="ab_member_list">${members.map(a=>`<option value="${esc(a.nama)}"></option>`).join("")}</datalist><p id="ab_member_class" class="muted">Nama dan kelas tersedia dari Struktur/Anggota. Nama dapat diketik manual.</p>`;
+    const divisions=(agenda.kategori||"Internal")==="Event"?ABSENSI_DIVISI_EVENT:DIVISI_INTI;
+    divWrap.innerHTML=`<label for="ab_divisi">Divisi ${esc(agenda.kategori||"Internal")}</label><select id="ab_divisi"><option value="">Pilih divisi</option>${divisions.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("")}</select>`;
+    statusWrap.innerHTML=`<label for="ab_status">✅ Status Kehadiran</label><select id="ab_status" onchange="updateAttendanceStatus()"><option value="">Pilih status</option><option>Hadir</option><option>Izin</option><option>Izin Telat</option></select><p class="muted">Izin dan Izin Telat wajib menyertakan alasan serta foto bukti chat. Riwayat Izin Telat tetap tercatat meskipun status diperbarui menjadi Hadir.</p>`;
+    const dateWrap=document.getElementById("ab_date_wrap"); if(dateWrap) dateWrap.innerHTML="";
+  }
+  updateAttendanceStatus();
+}
+function updateAttendanceMemberClass(){
+  const member=findAttendanceMember(document.getElementById("ab_nama")?.value||"");
+  const el=document.getElementById("ab_member_class");
+  if(el) el.textContent=member?`Kelas dari Struktur: ${member.kelas||"Belum diisi"}`:"Nama dapat diketik manual; kelas dapat diisi sendiri.";
+  const kelas=document.getElementById("ab_kelas"); if(kelas&&member&&!kelas.value) kelas.value=member.kelas||"";
+}
+function updateAttendanceStatus(){
+  const status=document.getElementById("ab_status")?.value||"";
+  const wrap=document.getElementById("ab_alasan_wrap"); if(!wrap) return;
+  if(status==="Izin"||status==="Izin Telat"){
+    wrap.innerHTML=`${field(status==="Izin"?"📝 Alasan Izin":"⏰ Alasan Izin Telat","ab_alasan","text",status==="Izin"?"Tuliskan alasan izin":"Tuliskan alasan keterlambatan")}
+      <label for="ab_bukti_izin">📸 ${status==="Izin Telat"?"Foto bukti chat bahwa kamu sudah izin telat kepada yang memimpin rapat":"Foto bukti chat bahwa kamu sudah izin kepada yang memimpin rapat"} (wajib)</label><input id="ab_bukti_izin" type="file" accept="image/*" capture="environment"><p class="muted">${status==="Izin Telat"?"Kirim bukti chat bahwa kamu sudah memberi tahu keterlambatan kepada pemimpin rapat.":"Kirim bukti chat bahwa kamu sudah meminta izin kepada pemimpin rapat."}</p>`;
+  } else wrap.innerHTML="";
+}
+function attendanceSentTime(){
+  const now=new Date();
+  return String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
+}
+function attendanceHistoryFor(record){
+  if(!record)return [];
+  const history=Array.isArray(record.riwayatStatus)?record.riwayatStatus.slice():[];
+  // Kompatibilitas untuk data lama yang belum mempunyai riwayat.
+  if(!history.length&&record.status)history.push({status:record.status,alasan:record.alasan||"",buktiIzin:record.buktiIzin||"",waktuKirim:record.waktuKirim||""});
+  return history;
+}
+function attendanceHasLate(record){
+  return attendanceHistoryFor(record).some(item=>item.status==="Izin Telat")||record?.status==="Izin Telat";
+}
+function attendanceReasonFor(record){
+  if(!record)return "-";
+  if((record.status==="Izin"||record.status==="Izin Telat")&&record.alasan)return record.alasan;
+  const history=attendanceHistoryFor(record);
+  for(let i=history.length-1;i>=0;i--){
+    const item=history[i];
+    if((item.status==="Izin"||item.status==="Izin Telat")&&item.alasan)return item.alasan;
+  }
+  return "-";
+}
+function showAttendanceThanks(type, agendaName, divisi){
+  const overlay=document.getElementById("piketThanksOverlay"),message=document.getElementById("piketThanksMessage");
+  if(!overlay||!message)return;
+  message.textContent=type==="harian"
+    ?"Terima kasih sudah melakukan absensi kamu hari ini. Semangat terus sekolahnya, OSIS 26/27 🤍"
+    :`Terima kasih sudah menghadiri ${agendaName||"agenda kegiatan"}. Semangat terus OSIS 26/27 🤍`;
+  overlay.classList.add("show");
+  playUiSound("success");
+}
+async function addAbsensi(){
+  const agendaValue=document.getElementById("ab_agenda")?.value||"";
+  const nama=String(document.getElementById("ab_nama")?.value||"").trim();
+  const status=document.getElementById("ab_status")?.value||"";
+  const alasan=String(document.getElementById("ab_alasan")?.value||"").trim();
+  if(agendaValue==="harian") return addDailyAbsensi();
+  const agenda=agendaValue===""?null:db.agenda[Number(agendaValue)];
+  const member=findAttendanceMember(nama);
+  const divisi=document.getElementById("ab_divisi")?.value||"";
+  const proofFile=document.getElementById("ab_bukti_izin")?.files?.[0];
+  if(!agenda) return alert("Pilih agenda terlebih dahulu.");
+  if(!nama) return alert("Ketik nama anggota.");
+  if(!divisi) return alert("Pilih divisi.");
+  if(!status) return alert("Pilih status kehadiran.");
+  if((status==="Izin"||status==="Izin Telat")&&!alasan) return alert("Alasan wajib diisi untuk Izin atau Izin Telat.");
+  if((status==="Izin"||status==="Izin Telat")&&!proofFile) return alert("Foto bukti chat izin wajib diunggah untuk Izin atau Izin Telat.");
+  if(proofFile&&!proofFile.type.startsWith("image/"))return alert("Bukti izin harus berupa file gambar.");
+  let buktiIzin="";
+  try{if(proofFile)buktiIzin=await compressPiketPhoto(proofFile);}catch(e){return alert("Foto bukti izin gagal diproses. Silakan pilih foto lain.");}
+  const key=attendanceAgendaKey(agenda);
+  const waktuKirim=attendanceSentTime();
+  if(!Array.isArray(db.absensi)) db.absensi=[];
+  const existing=db.absensi.findIndex(x=>(x.attendanceType||"agenda")==="agenda"&&(x.agendaKey||attendanceAgendaKey({kategori:x.agendaKategori||x.kategori||"Internal",nama:x.agendaNama||x.namaKegiatan||"",tanggal:x.agendaTanggal||x.tanggal}))===key&&String(x.nama||"").trim().toLowerCase()===nama.toLowerCase());
+  const previous=existing>=0?db.absensi[existing]:null;
+  const riwayatStatus=attendanceHistoryFor(previous);
+  riwayatStatus.push({status,alasan:(status==="Izin"||status==="Izin Telat")?alasan:"",buktiIzin,waktuKirim});
+  const record={...(previous||{}),nama,kelas:member?.kelas||previous?.kelas||"",divisi,agendaNama:agenda.nama,agendaTanggal:agenda.tanggal,agendaKategori:agenda.kategori||"Internal",agendaKey:key,tanggal:agenda.tanggal,status,alasan:(status==="Izin"||status==="Izin Telat")?alasan:"",buktiIzin,waktuKirim,attendanceType:"agenda",riwayatStatus};
+  if(existing>=0) db.absensi[existing]=record; else db.absensi.push(record);
+  if(save()){
+    render("absensi");
+    if(status==="Hadir") showAttendanceThanks("agenda",agenda.nama,divisi);
+    else alert(`Absensi ${status} berhasil disimpan. Bukti chat izin sudah tercatat.`);
+  }
+}
+async function addDailyAbsensi(){
+  const nama=String(document.getElementById("ab_nama")?.value||"").trim();
+  const member=findAttendanceMember(nama);
+  const kelas=String(document.getElementById("ab_kelas")?.value||member?.kelas||"").trim();
+  const tanggal=String(document.getElementById("ab_tanggal")?.value||"").trim();
+  const status=document.getElementById("ab_status")?.value||"";
+  const alasan=String(document.getElementById("ab_alasan")?.value||"").trim();
+  const proofFile=document.getElementById("ab_bukti_izin")?.files?.[0];
+  if(!nama) return alert("Ketik nama anggota.");
+  if(!kelas) return alert("Ketik kelas anggota.");
+  if(!tanggal) return alert("Pilih tanggal absensi harian.");
+  if(!status) return alert("Pilih status kehadiran.");
+  if(status!=="Hadir"&&status!=="Izin") return alert("Absensi harian sekolah hanya menyediakan status Hadir atau Izin.");
+  if(status==="Izin"&&!alasan) return alert("Alasan wajib diisi untuk Izin.");
+  if(status==="Izin"&&!proofFile) return alert("Foto bukti chat izin wajib diunggah untuk Izin.");
+  if(proofFile&&!proofFile.type.startsWith("image/"))return alert("Bukti izin harus berupa file gambar.");
+  let buktiIzin="";
+  try{if(proofFile)buktiIzin=await compressPiketPhoto(proofFile);}catch(e){return alert("Foto bukti izin gagal diproses. Silakan pilih foto lain.");}
+  if(!Array.isArray(db.absensi)) db.absensi=[];
+  const waktuKirim=attendanceSentTime();
+  const existing=db.absensi.findIndex(x=>(x.attendanceType||"agenda")==="harian"&&String(x.tanggal||"")===tanggal&&String(x.nama||"").trim().toLowerCase()===nama.toLowerCase());
+  const previous=existing>=0?db.absensi[existing]:null;
+  const riwayatStatus=attendanceHistoryFor(previous);
+  riwayatStatus.push({status,alasan:status==="Izin"?alasan:"",buktiIzin,waktuKirim});
+  const record={...(previous||{}),attendanceType:"harian",nama,kelas,tanggal,agendaNama:"Harian",agendaKategori:"Harian",agendaKey:`harian|${tanggal}`,divisi:"-",status,alasan:status==="Izin"?alasan:"",buktiIzin,waktuKirim,riwayatStatus};
+  if(existing>=0) db.absensi[existing]=record; else db.absensi.push(record);
+  if(save()){
+    render("absensi");
+    if(status==="Hadir") showAttendanceThanks("harian");
+    else alert(`Absensi ${status} berhasil disimpan. Bukti chat izin sudah tercatat.`);
+  }
+}
+function showAttendanceProof(encodedPhoto){
+  let photo="";try{photo=decodeURIComponent(encodedPhoto);}catch(e){photo=encodedPhoto;}
+  if(!photo)return;
+  const old=document.getElementById("attendanceProofOverlay");if(old)old.remove();
+  const overlay=document.createElement("div");overlay.id="attendanceProofOverlay";overlay.className="receipt-overlay";
+  overlay.innerHTML=`<div class="receipt-modal"><img src="${photo}" alt="Foto bukti chat izin"><button type="button" onclick="document.getElementById('attendanceProofOverlay').remove()">Tutup</button></div>`;
+  overlay.addEventListener("click",e=>{if(e.target===overlay)overlay.remove();});document.body.appendChild(overlay);
+}
+function updateDailyReason(){
+  const status=document.getElementById("ab_harian_status")?.value||"";
+  const wrap=document.getElementById("ab_harian_alasan"); if(!wrap) return;
+  wrap.innerHTML=status==="Izin"?field("📝 Alasan Izin","ab_harian_alasan_input","text","Tuliskan alasan izin"):"";
+}
+function saveDailyAttendance(){
+  const nama=String(document.getElementById("ab_harian_nama")?.value||"").trim();
+  const kelas=String(document.getElementById("ab_harian_kelas")?.value||"").trim();
+  const tanggal=String(document.getElementById("ab_harian_tanggal")?.value||"").trim();
+  const status=document.getElementById("ab_harian_status")?.value||"";
+  const alasan=String(document.getElementById("ab_harian_alasan_input")?.value||"").trim();
+  if(!nama) return alert("Ketik nama anggota.");
+  if(!kelas) return alert("Ketik kelas anggota.");
+  if(!tanggal) return alert("Pilih tanggal.");
+  if(!status) return alert("Pilih status.");
+  if(status==="Izin"&&!alasan) return alert("Alasan wajib diisi jika memilih Izin.");
+  const record={attendanceType:"harian",nama,kelas,tanggal,agendaNama:"Harian",agendaKategori:"Harian",agendaKey:`harian|${tanggal}`,divisi:"-",status,alasan:status==="Izin"?alasan:"",waktuKirim:attendanceSentTime()};
+  const existing=(db.absensi||[]).findIndex(x=>x.attendanceType==="harian"&&x.tanggal===tanggal&&String(x.nama||"").trim().toLowerCase()===nama.toLowerCase());
+  if(existing>=0) db.absensi[existing]=record; else db.absensi.push(record);
+  if(save()){alert("Absensi harian berhasil disimpan.");render("absensi");}
+}
+function dailyAttendanceDates(){return [...new Set((db.absensi||[]).filter(x=>x.attendanceType==="harian").map(x=>x.tanggal).filter(Boolean))].sort().reverse();}
+function dailyAttendanceRows(date){
+  const records=(db.absensi||[]).filter(x=>x.attendanceType==="harian"&&x.tanggal===date);
+  const map=new Map();
+  attendanceMembers().forEach(m=>map.set(String(m.nama).toLowerCase(),{nama:m.nama,kelas:m.kelas||"-",record:null}));
+  records.forEach(r=>map.set(String(r.nama).toLowerCase(),{nama:r.nama,kelas:r.kelas||"-",record:r}));
+  return [...map.values()].sort((a,b)=>a.nama.localeCompare(b.nama,"id",{sensitivity:"base"}));
+}
+function attendanceStatusFor(agenda,member){
+  const key=attendanceAgendaKey(agenda);
+  const rec=(db.absensi||[]).find(x=>(x.attendanceType||"agenda")==="agenda"&&(x.agendaKey||attendanceAgendaKey({kategori:x.agendaKategori||x.kategori||"Internal",nama:x.agendaNama||x.namaKegiatan||"",tanggal:x.agendaTanggal||x.tanggal}))===key && String(x.nama||"").toLowerCase()===String(member.nama).toLowerCase());
+  return rec||{status:"Alfa",alasan:"",divisi:"-"};
+}
+function attendanceRecap(agendaIndex){
+  const agenda=db.agenda[Number(agendaIndex)]; if(!agenda) return;
+  const target=document.getElementById(`agenda_recap_${agendaIndex}`); if(!target) return;
+  const rows=attendanceMembers().map(m=>({m,r:attendanceStatusFor(agenda,m)}));
+  target.innerHTML=`<div class="cash-table-wrap"><table class="cash-table"><thead><tr><th>Nama</th><th>Divisi</th><th>Status</th><th>Alasan</th></tr></thead><tbody>${rows.map(({m,r})=>`<tr><td>${esc(m.nama)}</td><td>${esc(r.divisi||"-")}</td><td>${r.status==="Hadir"?"🟢 Hadir":r.status==="Izin Telat"?"🟠 Izin Telat":r.status==="Izin"?"🟡 Izin":"⚫ Alfa"}</td><td>${esc(r.alasan||"-")}</td></tr>`).join("")}</tbody></table></div>`;
+}
+function toggleAttendanceHistory(){
+  const el=document.getElementById("attendance_history_panel"); if(el) el.hidden=!el.hidden;
+}
+function toggleAttendanceAllRecap(){
+  const el=document.getElementById("attendance_all_panel"); if(el) el.hidden=!el.hidden;
+}
+function toggleAttendancePerson(index){
+  const el=document.getElementById(`attendance_person_${index}`); if(el) el.hidden=!el.hidden;
+}
+window.attendanceSubpage = window.attendanceSubpage || "";
+function openAttendancePerson(name){ const target=String(name||"").trim(); if(!target)return; window.attendanceSubpage=target; render("absensi"); document.getElementById("content")?.scrollIntoView({behavior:"smooth",block:"start"}); }
+function openAttendancePersonEncoded(encodedName){ try{openAttendancePerson(decodeURIComponent(String(encodedName||"")));}catch(error){console.error(error);} }
+function closeAttendancePerson(){ window.attendanceSubpage=""; render("absensi"); }
+
+/* TAMPILAN MENU */
+
+window.financeSubpage = window.financeSubpage || "";
+function openFinanceSubpage(name) {
+  window.financeSubpage = name;
+  render("keuangan");
+}
+function closeFinanceSubpage() {
+  window.financeSubpage = "";
+  render("keuangan");
+}
+function showIncomeReceipt(index) {
+  const receipt = db.pemasukan?.[Number(index)]?.receipt;
+  if (!receipt) return;
+  const old = document.getElementById("financeReceiptOverlay");
+  if (old) old.remove();
+  const overlay = document.createElement("div");
+  overlay.id = "financeReceiptOverlay";
+  overlay.className = "receipt-overlay";
+  overlay.innerHTML = `<div class="receipt-modal"><img src="${esc(receipt)}" alt="Foto kuitansi pemasukan"><button onclick="document.getElementById('financeReceiptOverlay').remove()">Tutup</button></div>`;
+  overlay.addEventListener("click", event => { if (event.target === overlay) overlay.remove(); });
+  document.body.appendChild(overlay);
+}
+
+function showFinanceReceipt(index) {
+  const receipt = db.pengeluaran?.[Number(index)]?.receipt;
+  if (!receipt) return;
+  const old = document.getElementById("financeReceiptOverlay");
+  if (old) old.remove();
+  const overlay = document.createElement("div");
+  overlay.id = "financeReceiptOverlay";
+  overlay.className = "receipt-overlay";
+  overlay.innerHTML = `<div class="receipt-modal"><img src="${esc(receipt)}" alt="Foto kuitansi pengeluaran"><button onclick="document.getElementById('financeReceiptOverlay').remove()">Tutup</button></div>`;
+  overlay.addEventListener("click", event => { if (event.target === overlay) overlay.remove(); });
+  document.body.appendChild(overlay);
+}
+
+function showPiketProof(encodedPhoto){
+  let photo="";
+  try{photo=decodeURIComponent(String(encodedPhoto||""));}catch(e){return;}
+  if(!photo)return;
+  const old=document.getElementById("piketProofOverlay");if(old)old.remove();
+  const overlay=document.createElement("div");overlay.id="piketProofOverlay";overlay.className="receipt-overlay";
+  overlay.innerHTML=`<div class="receipt-modal"><img src="${esc(photo)}" alt="Foto bukti absensi piket"><button type="button" onclick="document.getElementById('piketProofOverlay')?.remove()">Tutup</button></div>`;
+  overlay.addEventListener("click",event=>{if(event.target===overlay)overlay.remove();});document.body.appendChild(overlay);
+}
+
+function closeDivisionMembers(){
+  document.getElementById("divisionMembersOverlay")?.remove();
+}
+
+function openDivisionMembers(role){
+  closeDivisionMembers();
+  const entries=[];
+  (db.anggota||[]).forEach((person,index)=>{
+    if(person.divisi===role){
+      const raw=String(person.jabatan||"").toLowerCase();
+      const label=raw.includes("koordinator")?"Koordinator":raw.includes("penanggung jawab")?"Penanggung Jawab":"Anggota";
+      entries.push({nama:person.nama,label,action:adminMode?`<button class="danger" type="button" onclick="closeDivisionMembers();removeAnggotaFromStructure(${index})">Hapus</button>`:""});
+    }
+  });
+  (db.pengurusStruktur||[]).forEach((person,index)=>{
+    const jabatan=String(person.jabatan||"").trim();
+    let label="";
+    if(jabatan===role)label="Anggota";
+    else if(jabatan===`Koordinator ${role}`)label="Koordinator";
+    else if(jabatan===`Penanggung Jawab ${role}`)label="Penanggung Jawab";
+    if(label)entries.push({nama:person.nama,label,action:adminMode?`<button class="danger" type="button" onclick="closeDivisionMembers();removeRecord('pengurusStruktur',${index})">Hapus</button>`:""});
+  });
+  const overlay=document.createElement("div");
+  overlay.id="divisionMembersOverlay";
+  overlay.className="division-members-overlay";
+  overlay.innerHTML=`<section class="division-members-dialog" role="dialog" aria-modal="true" aria-labelledby="divisionMembersTitle"><h3 id="divisionMembersTitle">👥 Anggota ${esc(role)}</h3><div class="division-members-list">${entries.length?entries.map(person=>`<div class="division-member-card"><strong>${esc(person.nama)}</strong><span class="member-role">${esc(person.label)}</span>${person.action}</div>`).join(""):'<p class="muted">Belum ada anggota di divisi ini.</p>'}</div><button type="button" class="division-members-close" onclick="closeDivisionMembers()">Tutup</button></section>`;
+  overlay.addEventListener("click",event=>{if(event.target===overlay)closeDivisionMembers();});
+  document.body.appendChild(overlay);
+}
+
+function render(page) {
+  currentPage=page;
+  if (page !== "proker") window.prokerDivisionSubpage = "";
+  document.querySelectorAll('nav button[data-page]').forEach(button => {
+    const active = button.dataset.page === page;
+    button.classList.toggle("nav-active", active);
+    if (active) button.setAttribute("aria-current", "page");
+    else button.removeAttribute("aria-current");
+  });
+
+  const c=document.getElementById("content");
+  const saldo=total(db.pemasukan)-total(db.pengeluaran);
+
+  if (page==="dashboard") {
+    // Hitung anggota dari gabungan data Anggota dan Struktur, dengan nama unik.
+    // Sebagian data pengurus tersimpan di pengurusStruktur, bukan db.anggota.
+    const totalAnggota = getOsisMembers().length;
+    c.innerHTML=`
+      <div class="card dashboard-card">
+        <div class="dashboard-heading"><div><span class="dashboard-eyebrow">OSIS DIGITAL CENTER · 2026–2027</span><h2>Dashboard</h2></div><span class="dashboard-mark" aria-hidden="true">🌿</span></div>
+        <p class="dashboard-welcome">Selamat datang di OSIS Digital Center.</p>
+        <p class="muted dashboard-description">Pusat informasi dan administrasi OSIS periode 2026–2027.</p>
+        <div class="stats dashboard-stats">
+          <div class="stat"><span class="dashboard-stat-icon">👥</span><strong>${totalAnggota}</strong><span class="dashboard-stat-label">Anggota</span></div>
+          <div class="stat"><span class="dashboard-stat-icon">💰</span><strong class="dashboard-money">${rupiah(saldo)}</strong><span class="dashboard-stat-label">Saldo</span></div>
+          <div class="stat"><span class="dashboard-stat-icon">📋</span><strong>${db.proker.length}</strong><span class="dashboard-stat-label">Program Kerja</span></div>
+          <div class="stat"><span class="dashboard-stat-icon">🗓️</span><strong>${db.agenda.length}</strong><span class="dashboard-stat-label">Agenda</span></div>
+        </div>
+      </div>
+      <div class="card dashboard-info-card">
+        <h2>📢 Informasi</h2>
+        <p>Gunakan menu navigasi untuk mengelola data dan kegiatan OSIS.</p>
+        <div class="dashboard-info-note">🤝 Bersama membangun OSIS yang aktif, tertib, dan bertanggung jawab.</div>
+      </div>
+    `;
+  }
+
+  if (page==="struktur") {
+    const roleCards = db.pengurusStruktur || [];
+    const structureOrder = ["Pembina","Ketua","Wakil Ketua","Sekretaris 1","Sekretaris 2","Bendahara 1","Bendahara 2","Humas Internal","Humas Eksternal","Kedisiplinan","Media","Rohani","Upacara"];
+    const coreNames = structureOrder.slice(0,7);
+    const getPerson = role => roleCards.find(x=>x.jabatan===role);
+    const tile = role => {
+      const person=getPerson(role);
+      return `<div class="structure-tile ${person?'':'empty'}"><strong>${esc(role)}</strong><span>${person?esc(person.nama):'Belum diisi'}</span></div>`;
+    };
+
+    // Isi kartu divisi otomatis dari data pada menu Anggota.
+    // Semua anggota dengan divisi yang sama ditampilkan dalam satu kartu.
+    const divisionTile = role => {
+      // Data divisi dapat berasal dari form Anggota maupun form Struktur.
+      // Contoh jabatan di form Struktur: "Humas Internal",
+      // "Koordinator Humas Internal", dan "Penanggung Jawab Humas Internal".
+      const entries = [];
+      (db.anggota || []).forEach((person,index) => {
+        if (person.divisi === role) {
+          const raw = String(person.jabatan || '').toLowerCase();
+          const label = raw.includes('koordinator') ? 'koordinator' :
+            raw.includes('penanggung jawab') ? 'penanggung jawab' : 'anggota';
+          entries.push({nama:person.nama, label, html:adminMode ?
+            ` <button class="danger" style="padding:5px 9px;font-size:11px" onclick="removeAnggotaFromStructure(${index})">Hapus</button>` : ''});
+        }
+      });
+      (db.pengurusStruktur || []).forEach((person,index) => {
+        const jabatan = String(person.jabatan || '').trim();
+        let label = '';
+        if (jabatan === role) label = 'anggota';
+        else if (jabatan === `Koordinator ${role}`) label = 'koordinator';
+        else if (jabatan === `Penanggung Jawab ${role}`) label = 'penanggung jawab';
+        if (label) entries.push({nama:person.nama, label, html:adminMode ?
+          ` <button class="danger" style="padding:5px 9px;font-size:11px" onclick="removeRecord('pengurusStruktur',${index})">Hapus</button>` : ''});
+      });
+      return `<div class="structure-tile ${entries.length?'':'empty'}">
+        <strong>${esc(role)}</strong>
+        ${entries.length ? `<button type="button" class="division-view-button" onclick="openDivisionMembers('${esc(role)}')">👥 Lihat Anggota (${entries.length})</button>` : '<span>Belum diisi</span>'}
+      </div>`;
+    };
+    const divisionNames=structureOrder.slice(7);
+    const fields = adminMode ? `
+      <hr><h3>🧩 Tambah / Ubah Data Struktur</h3>
+      ${field("👤 Nama Lengkap", "st_nama", "text", "Masukkan nama pengurus")}
+      <div id="st_kelas_wrap">${field("🏫 Kelas", "st_kelas", "text", "Masukkan kelas")}</div>
+      <label for="st_jabatan">🏷️ Jabatan / Divisi</label>
+      <select id="st_jabatan" onchange="updateStructureClassField()"><option value="">📌 Pilih jabatan atau divisi</option>${JABATAN_STRUKTUR.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("")}</select>
+      <button onclick="addStrukturPerson()">💾 Simpan Pengurus</button>
+      <p class="muted">Untuk mengganti nama, hapus data lama lalu tambahkan nama yang benar.</p>
+      <h3>👥 Kelola Data Pengurus</h3>
+      ${roleCards.map((x,i)=>item(x.jabatan,`${x.nama}${String(x.jabatan).toLowerCase()==="pembina"?"":" · "+(x.kelas||"Kelas tidak diisi")}`,`<button class="danger" onclick="removeRecord('pengurusStruktur',${i})">Hapus</button>`)).join("")}
+    ` : `<p class="muted">Masuk melalui menu Admin untuk mengubah struktur.</p>`;
+    c.innerHTML=box("Struktur Organisasi",`
+      <div class="structure-board">
+        <div class="structure-row single">${tile("Pembina")}</div>
+        <div class="structure-row single">${tile("Ketua")}</div>
+        <div class="structure-row single">${tile("Wakil Ketua")}</div>
+        <div class="structure-row">${tile("Sekretaris 1")}${tile("Sekretaris 2")}</div>
+        <div class="structure-row">${tile("Bendahara 1")}${tile("Bendahara 2")}</div>
+        <div class="structure-row">${divisionNames.map(divisionTile).join("")}</div>
+      </div>
+      ${fields}
+    `);
+  }
+
+  if (page==="keuangan") {
+    // Riwayat Transaksi hanya menampilkan pemasukan.
+    // Pengeluaran dikelola tersendiri melalui halaman Tabel Pengeluaran.
+    const records=[
+      ...db.pemasukan.map((x,i)=>({...x,jenis:"Pemasukan",key:"pemasukan",i}))
+    ];
+    const cashMeetings=(db.kasPertemuan||[]);
+    const financeRecordView = records.length===0 ? '<p class="muted">Belum ada transaksi.</p>' : records.map(x=>{
+      const category=x.kategori?` · ${esc(x.kategori)}`:"";
+      const date=x.tanggal?` · ${esc(x.tanggal)}`:"";
+      return item(x.jenis+" · "+x.ket,rupiah(x.nominal)+category+date,`${adminMode?`<button class="danger" onclick="removeRecord('${x.key}',${x.i})">Hapus</button>`:""}`);
+    }).join("");
+    const otherIncomeRecords=(db.pemasukan||[]).map((x,i)=>({...x,_index:i})).filter(x=>x.kategori==="Lainnya").sort((a,b)=>String(a.ket||"").localeCompare(String(b.ket||""),"id",{sensitivity:"base"}));
+    const otherIncomeTable=otherIncomeRecords.length?`<div class="cash-table-wrap"><table class="cash-table"><thead><tr><th>Keterangan</th><th>Tanggal</th><th>Nominal</th><th>Status</th><th>Dibayar</th><th>Kekurangan</th><th>Kuitansi</th>${adminMode?"<th>Aksi</th>":""}</tr></thead><tbody>${otherIncomeRecords.map(x=>{const bill=Number(x.tagihan??x.nominal??0),paid=Number(x.dibayar??x.nominal??0),left=Math.max(0,bill-paid),status=left===0?'<span class="status-paid">✓ Lunas</span>':'<span class="status-partial">🟡 Belum lunas</span>';return `<tr><td>${esc(x.ket||"-")}</td><td>${esc(x.tanggal||"-")}</td><td>${rupiah(bill)}</td><td>${status}</td><td>${rupiah(paid)}</td><td>${rupiah(left)}</td><td>${x.receipt?`<button class="receipt-eye" onclick="showIncomeReceipt(${x._index})" aria-label="Lihat kuitansi">👁️</button>`:"-"}</td>${adminMode?`<td><button type="button" onclick="event.stopPropagation();editOtherIncome(${x._index})">Edit</button><button class="danger" onclick="event.stopPropagation();removeRecord('pemasukan',${x._index})">Hapus</button></td>`:""}</tr>`;}).join("")}</tbody></table></div>`:'<p class="muted">Belum ada pemasukan kategori Lainnya.</p>';
+    const sortedExpenses=(db.pengeluaran||[]).map((x,i)=>({x,i})).sort((a,b)=>String(a.x.ket||"").localeCompare(String(b.x.ket||""),"id",{sensitivity:"base"}));
+    const expenseReceipt=(x,i)=>x.receipt?`<button class="receipt-eye" title="Lihat foto kuitansi" onclick="showFinanceReceipt(${i})" aria-label="Lihat foto kuitansi">👁️</button>`:"-";
+    const expenseAction=(i)=>adminMode?`<button class="danger" onclick="removeRecord('pengeluaran',${i})">Hapus</button>`:"";
+    const expenseTableFor=(source)=>{
+      const rows=sortedExpenses.filter(({x})=>(x.source||"kas")===source);
+      if(!rows.length){const colCount=(source==="pribadi"?6:4)+(adminMode?1:0);return `<tr><td colspan="${colCount}">Belum ada pengeluaran kategori ini.</td></tr>`;}
+      return rows.map(({x,i})=>{
+        if(source==="pribadi"){
+          const status=adminMode?`<label class="reimburse-check"><input type="checkbox" ${x.reimbursed?"checked":""} onchange="toggleExpenseReimbursed(${i},this.checked)"> ${x.reimbursed?"Sudah diganti":"Belum diganti"}</label>`:(x.reimbursed?"✓ Sudah diganti":"Belum diganti");
+          return `<tr><td>${esc(x.ket||"-")}</td><td>${esc(x.person||"-")}</td><td>-${rupiah(x.nominal)}</td><td>${esc(x.tanggal||"-")}</td><td>${status}</td><td>${expenseReceipt(x,i)}</td>${adminMode?`<td>${expenseAction(i)}</td>`:""}</tr>`;
+        }
+        return `<tr><td>${esc(x.ket||"-")}</td><td>-${rupiah(x.nominal)}</td><td>${esc(x.tanggal||"-")}</td><td>${expenseReceipt(x,i)}</td>${adminMode?`<td>${expenseAction(i)}</td>`:""}</tr>`;
+      }).join("");
+    };
+    const cashView=cashMeetings.length===0?'<p class="muted">Belum ada pencatatan uang kas per agenda.</p>':cashMeetings.map((m,i)=>{
+      const members=(m.anggotaTerdaftar||getOsisMembers()).filter(a=>String(a.jabatan||a.divisi||"").toLowerCase()!=="pembina").slice().sort((a,b)=>String(a.nama||"").localeCompare(String(b.nama||""),"id",{sensitivity:"base"}));
+      const payments=m.pembayaran||[];
+      const paidTotal=a=>payments.filter(p=>String(p.nama).toLowerCase()===String(a.nama).toLowerCase()).reduce((sum,p)=>sum+Number(p.nominal||0),0);
+      const paid=members.filter(a=>paidTotal(a)>=Number(m.nominal||0));
+      const partial=members.filter(a=>paidTotal(a)>0&&paidTotal(a)<Number(m.nominal||0));
+      const unpaid=members.filter(a=>paidTotal(a)<=0);
+      const rows=members.map(a=>{
+        const amount=paidTotal(a),left=Math.max(0,Number(m.nominal||0)-amount);
+        const status=left<=0?'<span class="status-paid">✓ Lunas</span>':amount>0?'<span class="status-partial">🟡 Masih kurang</span>':'<span class="status-unpaid">Belum bayar</span>';
+        return `<tr><td>${esc(a.nama)}</td><td>${esc(a.kelas||"-")}</td><td>${esc(a.divisi||a.jabatan||"-")}</td><td>${status}</td><td>${left<=0?rupiah(0):"- "+rupiah(left)}</td></tr>`;
+      }).join("");
+      const paymentHistory=payments.length?`<div class="cash-history"><h4>Riwayat Pembayaran</h4>${payments.map((p,j)=>({p,j})).sort((a,b)=>String(a.p.nama||"").localeCompare(String(b.p.nama||""),"id",{sensitivity:"base"})).map(({p,j})=>`<div class="cash-paid"><strong>${esc(p.nama)}</strong> · ${esc(p.kelas||"-")} · ${esc(p.divisi||"-")}<br>${rupiah(p.nominal)} · ${esc(p.tanggal)} ${p.receipt?`· <a href="${p.receipt}" target="_blank" rel="noopener">Lihat kuitansi</a>`:""} ${adminMode?`<button class="danger" onclick="removeCashPayment(${i},${j})">Hapus</button>`:""}</div>`).join("")}</div>`:"<p class=\"muted\">Belum ada riwayat pembayaran.</p>";
+      return `<div class="item">
+        <strong>Uang Kas · ${esc(m.agendaNama)}</strong>
+        <p>${esc(m.tanggal)} · Nominal pembayaran per anggota: ${rupiah(m.nominal)}</p>
+        <div class="cash-summary">✓ Lunas: <strong>${paid.length}</strong> · Masih kurang: <strong>${partial.length}</strong> · Belum bayar: <strong>${unpaid.length}</strong></div>
+        <div class="cash-table-wrap"><table class="cash-table"><thead><tr><th>Nama</th><th>Kelas</th><th>Divisi</th><th>Status</th><th>Kekurangan</th></tr></thead><tbody>${rows||'<tr><td colspan="5">Belum ada data anggota.</td></tr>'}</tbody></table></div>
+        ${paymentHistory}
+        ${adminMode?`<button class="danger" onclick="removeCashMeeting(${i})">Hapus Pertemuan</button>`:""}
+      </div>`;
+    }).join("");
+
+    const allMembers=getOsisMembers();
+    const recapMap=new Map(allMembers.map(m=>[String(m.nama).toLowerCase(),{...m,totalKurang:0,agendaBelumLunas:0,agendaTerdaftar:0}]));
+    cashMeetings.forEach(meeting=>{
+      const roster=meeting.anggotaTerdaftar||allMembers;
+      roster.forEach(member=>{
+        if(!member.nama)return;
+        const key=String(member.nama).toLowerCase();
+        if(!recapMap.has(key))recapMap.set(key,{...member,totalKurang:0,agendaBelumLunas:0,agendaTerdaftar:0});
+        const recap=recapMap.get(key);
+        const paid=(meeting.pembayaran||[]).filter(p=>String(p.nama).toLowerCase()===key).reduce((sum,p)=>sum+Number(p.nominal||0),0);
+        const kurang=Math.max(0,Number(meeting.nominal||0)-paid);
+        recap.agendaTerdaftar++;
+        recap.totalKurang+=kurang;
+        if(kurang>0)recap.agendaBelumLunas++;
+      });
+    });
+    const sortedRecap=[...recapMap.values()].sort((a,b)=>String(a.nama||"").localeCompare(String(b.nama||""),"id",{sensitivity:"base"}));
+    window.cashRecapNames=sortedRecap.map(m=>m.nama);
+    const overallRows=sortedRecap.map((m,memberIndex)=>{
+      const status=m.totalKurang<=0&&m.agendaTerdaftar>0?'<span class="status-paid">✓ Lunas</span>':m.totalKurang>0?'<span class="status-partial">🟡 Belum lunas</span>':'<span class="muted">Belum ada tagihan</span>';
+      return `<tr><td><button class="link-button" onclick="openCashMemberDetail(${memberIndex})">${esc(m.nama)}</button></td><td>${esc(m.kelas||"-")}</td><td>${status}</td><td>${rupiah(m.totalKurang)}</td><td>${m.agendaBelumLunas} agenda</td></tr>`;
+    }).join("");
+    const overallCashRecap=cashMeetings.length?`<div class="cash-table-wrap"><table class="cash-table"><thead><tr><th>Nama</th><th>Kelas</th><th>Status</th><th>Total Kekurangan</th><th>Agenda Belum Lunas</th></tr></thead><tbody>${overallRows}</tbody></table></div>`:'<p class="muted">Rekap keseluruhan akan muncul setelah ada pencatatan uang kas.</p>';
+
+    if (window.financeSubpage === "pemasukan-lainnya") {
+      c.innerHTML=box("Tabel Pemasukan Lainnya",`<button class="secondary" onclick="closeFinanceSubpage()">← Kembali ke Keuangan</button><div class="cash-table-wrap"><table class="cash-table"><thead><tr><th>Keterangan</th><th>Tanggal</th><th>Nominal</th><th>Status</th><th>Dibayar</th><th>Kekurangan</th><th>Kuitansi</th>${adminMode?"<th>Aksi</th>":""}</tr></thead><tbody>${otherIncomeRecords.length?otherIncomeRecords.map(x=>{const bill=Number(x.tagihan??x.nominal??0),paid=Number(x.dibayar??x.nominal??0),left=Math.max(0,bill-paid),status=left===0?'<span class="status-paid">✓ Lunas</span>':'<span class="status-partial">🟡 Belum lunas</span>';return `<tr><td>${esc(x.ket||"-")}</td><td>${esc(x.tanggal||"-")}</td><td>${rupiah(bill)}</td><td>${status}</td><td>${rupiah(paid)}</td><td>${rupiah(left)}</td><td>${x.receipt?`<button class="receipt-eye" onclick="showIncomeReceipt(${x._index})" aria-label="Lihat kuitansi">👁️</button>`:"-"}</td>${adminMode?`<td><button type="button" onclick="editOtherIncome(${x._index})">Edit</button><button class="danger" onclick="removeRecord('pemasukan',${x._index})">Hapus</button></td>`:""}</tr>`;}).join(""):'<tr><td colspan="8">Belum ada data pemasukan lainnya.</td></tr>'}</tbody></table></div>`);
+      return;
+    }
+    if (window.financeSubpage === "pengeluaran") {
+      const expenseSection=(title,source,headers)=>`<h3>${title}</h3><div class="cash-table-wrap"><table class="cash-table"><thead><tr>${headers.map(h=>`<th>${h}</th>`).join("")}${adminMode?"<th>Aksi</th>":""}</tr></thead><tbody>${expenseTableFor(source)}</tbody></table></div>`;
+      c.innerHTML=box("Tabel Pengeluaran",`<button class="secondary" onclick="closeFinanceSubpage()">← Kembali ke Keuangan</button>
+        ${expenseSection("Menggunakan Uang Kas","kas",["Keterangan","Nominal","Tanggal","Kuitansi"])}
+        ${expenseSection("Menggunakan Uang Pribadi","pribadi",["Keterangan","Nama","Nominal","Tanggal","Penggantian","Kuitansi"])}
+        ${expenseSection("Menggunakan Sponsor","sponsor",["Keterangan","Nominal","Tanggal","Kuitansi"])}
+      `);
+      return;
+    }
+
+    if (window.selectedCashMember) {
+      const selectedName=window.selectedCashMember;
+      const detailRows=[];
+      cashMeetings.forEach(meeting=>{
+        const roster=(meeting.anggotaTerdaftar||allMembers).filter(a=>String(a.jabatan||a.divisi||"").toLowerCase()!=="pembina");
+        const member=roster.find(a=>String(a.nama).toLowerCase()===selectedName.toLowerCase());
+        if(!member) return;
+        const paid=(meeting.pembayaran||[]).filter(p=>String(p.nama).toLowerCase()===selectedName.toLowerCase()).reduce((sum,p)=>sum+Number(p.nominal||0),0);
+        const bill=Number(meeting.nominal||0);
+        const left=Math.max(0,bill-paid);
+        detailRows.push({agenda:meeting.agendaNama||"Agenda",tanggal:meeting.tanggal||"-",bill,paid,left});
+      });
+      const sumBill=detailRows.reduce((n,x)=>n+x.bill,0);
+      const sumPaid=detailRows.reduce((n,x)=>n+x.paid,0);
+      const sumLeft=detailRows.reduce((n,x)=>n+x.left,0);
+      const detailTable=detailRows.length?`<div class="cash-table-wrap"><table class="cash-table"><thead><tr><th>Agenda</th><th>Tagihan</th><th>Dibayar</th><th>Kekurangan</th></tr></thead><tbody>${detailRows.map(x=>`<tr><td>${esc(x.agenda)}<br><small>${esc(x.tanggal)}</small></td><td>${rupiah(x.bill)}</td><td>${rupiah(x.paid)}</td><td>${rupiah(x.left)}</td></tr>`).join("")}</tbody></table></div>`:'<p class="muted">Belum ada tagihan agenda untuk anggota ini.</p>';
+      c.innerHTML=box("Rincian Pembayaran Anggota",`<button class="secondary" onclick="closeCashMemberDetail()">← Kembali ke Rekap Keuangan</button><h3>Nama: ${esc(selectedName)}</h3>${detailTable}<div class="recap-grid"><div class="recap-box"><small>Total Tagihan</small><strong>${rupiah(sumBill)}</strong></div><div class="recap-box"><small>Total Dibayar</small><strong>${rupiah(sumPaid)}</strong></div><div class="recap-box"><small>Total Kekurangan</small><strong>${rupiah(sumLeft)}</strong></div><div class="recap-box"><small>Agenda Belum Lunas</small><strong>${detailRows.filter(x=>x.left>0).length} agenda</strong></div></div>`);
+      return;
+    }
+
+    c.innerHTML=box("Keuangan OSIS",`
+      <div class="stats">
+        <div class="stat"><strong>${rupiah(total(db.pemasukan))}</strong>Pemasukan</div>
+        <div class="stat"><strong>${rupiah(total(db.pengeluaran))}</strong>Pengeluaran</div>
+        <div class="stat"><strong>${rupiah(saldo)}</strong>Saldo</div>
+      </div>
+      ${adminMode ? `<div class="finance-section"><h3>Tambah Pemasukan</h3>
+        <label for="p_kategori">🏷️ Kategori Pemasukan</label>
+        <select id="p_kategori" onchange="updateFinanceCategory()"><option value="">Pilih kategori</option><option value="Uang Kas">Uang Kas</option><option value="Lainnya">Lainnya</option></select>
+        <div id="p_category_fields"></div>
+        <label for="p_receipt">📸 Foto Kuitansi (opsional)</label><input id="p_receipt" type="file" accept="image/*" capture="environment">
+        <button onclick="addFinanceWithCategory()">Simpan Pemasukan</button>
+      </div>
+      <div class="finance-section"><h3>Tambah Pengeluaran</h3>
+        <label for="q_source">Pengeluaran menggunakan</label><select id="q_source" onchange="updateExpenseSourceFields()"><option value="kas">Uang Kas</option><option value="pribadi">Uang Pribadi</option><option value="sponsor">Sponsor</option></select>
+        ${field("📝 Keterangan","q_ket","text","Contoh: konsumsi kegiatan")}
+        <div id="q_source_fields"><p class="muted">Pengeluaran akan dicatat sebagai penggunaan uang kas.</p></div>
+        ${moneyField("💵 Nominal","q_nom","Masukkan nominal pengeluaran")}
+        <label for="q_tanggal">📆 Tanggal</label><input id="q_tanggal" type="date" value="${new Date().toISOString().slice(0,10)}">
+        <label for="q_receipt">📸 Foto Kuitansi (opsional)</label><input id="q_receipt" type="file" accept="image/*" capture="environment">
+        <button onclick="addFinance('pengeluaran')">Simpan Pengeluaran</button></div>` : `<p class="muted">Mode lihat. Masuk melalui menu Admin untuk mengelola transaksi.</p>`}
+      <div class="finance-section"><h3>Rekap Keuangan</h3>
+        <div class="recap-grid">
+          <div class="recap-box"><small>Total pemasukan</small><strong>${rupiah(total(db.pemasukan))}</strong></div>
+          <div class="recap-box"><small>Total pengeluaran</small><strong>${rupiah(total(db.pengeluaran))}</strong></div>
+          <div class="recap-box"><small>Saldo akhir</small><strong>${rupiah(saldo)}</strong></div>
+          <div class="recap-box"><small>Total transaksi</small><strong>${db.pemasukan.length+db.pengeluaran.length}</strong></div>
+        </div>
+        <h4>Rincian Pemasukan</h4>
+        <p>Uang Kas: <strong>${rupiah(db.pemasukan.filter(x=>x.kategori==='Uang Kas').reduce((n,x)=>n+Number(x.nominal||0),0))}</strong></p>
+        <p>Lainnya: <strong>${rupiah(db.pemasukan.filter(x=>x.kategori==='Lainnya'||!x.kategori).reduce((n,x)=>n+Number(x.nominal||0),0))}</strong></p>
+        <p>Pengeluaran tercatat: <strong>${db.pengeluaran.length} transaksi</strong></p>
+      </div>
+      <details class="finance-accordion"><summary>Rekap Seluruh Anggota</summary><p class="muted">Rekap status pembayaran dan total kekurangan uang kas seluruh anggota.</p>${overallCashRecap}</details>
+      <details class="finance-accordion"><summary>Lainnya</summary>${otherIncomeTable}</details>
+      <div class="finance-accordion"><button type="button" class="finance-accordion-trigger" onclick="openFinanceSubpage('pengeluaran')">Pengeluaran</button></div>
+      <div class="finance-section"><h3>Tabel Uang Kas per Agenda</h3><p class="muted">Setiap agenda memiliki tabel dan riwayat pembayaran masing-masing. Pembayaran yang dicatat melalui form pemasukan langsung masuk ke tabel agenda terkait.</p>${cashView}</div>
+      <div class="finance-section"><h3>Riwayat Transaksi</h3>${financeRecordView}</div>
+    `);
+  }
+
+  if (page==="proker") {
+    const allDivisions = prokerDivisiOptions();
+    const visibleDivisions = allDivisions;
+
+    if (window.prokerDivisionSubpage) {
+      const divisi = window.prokerDivisionSubpage;
+      const rows = db.proker.map((x,i) => ({x,i})).filter(({x}) => String(x.penanggungJawab?.divisi || "") === divisi);
+      const cards = rows.length ? rows.map(({x,i}) => {
+        const pj = x.penanggungJawab || {};
+        const pjDetail = pj.jenis === "ketuplak" ? `${pj.nama || "-"}${pj.kelas ? ` · ${pj.kelas}` : ""}` : (pj.nama || "-");
+        const dateLine = x.tanggal ? `<p class="proker-field"><strong>Tanggal Pelaksanaan:</strong> ${esc(x.tanggal)}</p>` : "";
+        const countdown = prokerCountdownText(x.tanggal, !!x.hitungMundur, x.status || "Belum dimulai");
+        return `<article class="proker-detail"><h3>${esc(x.nama || "Tanpa nama")}</h3>
+          <p class="proker-field"><strong>Penanggung Jawab:</strong> ${esc(pj.jenisLabel || "Penanggung Jawab")} · ${esc(pjDetail)} · ${esc(pj.divisi || divisi)}</p>
+          <p class="proker-field"><strong>Kategori Proker:</strong> ${esc(x.kategori || "-")}</p>
+          ${dateLine}
+          <p class="proker-field"><strong>Deskripsi:</strong> ${esc(x.desc || "-")}</p>
+          <p class="proker-field"><strong>Status:</strong> ${esc(x.status || "Belum dimulai")}</p>
+          ${countdown ? `<div class="proker-countdown">${esc(countdown)}</div>` : ""}
+          ${adminMode ? `<div class="actions" style="margin-top:12px"><button type="button" onclick="editProker(${i})">Edit</button><button class="danger" type="button" onclick="removeRecord('proker',${i})">Hapus</button></div>` : ""}
+        </article>`;
+      }).join("") : '<p class="muted">Belum ada program kerja untuk divisi ini.</p>';
+      c.innerHTML = box(`Proker ${esc(divisi)}`, `<button type="button" onclick="closeProkerDivision()">← Kembali ke Daftar Program Kerja</button><p class="muted">${rows.length} program kerja pada divisi ini.</p>${cards}`);
+      return;
+    }
+
+    const divisionCards = visibleDivisions.map(divisi => {
+      const rows = db.proker.filter(x => String(x.penanggungJawab?.divisi || "") === divisi);
+      return `<section class="proker-division"><div class="proker-division-head"><h3>${esc(divisi)}</h3><span>${rows.length} proker</span></div>
+        ${rows.length ? `<p class="muted">Terdapat ${rows.length} program kerja pada divisi ini.</p>` : '<p class="muted">Belum ada program kerja untuk divisi ini.</p>'}
+        <button class="proker-view-btn" type="button" onclick="openProkerDivision('${encodeURIComponent(divisi)}')">Lihat Proker</button>
+        ${adminMode ? `<button class="danger" type="button" onclick="hideProkerDivision('${encodeURIComponent(divisi)}')">Hapus dari Daftar Proker</button>` : ""}</section>`;
+    }).join("");
+    const addDivisionUI = adminMode ? `<div class="proker-add-division"><div><label for="pr_divisi_baru">Tambahkan file daftar program kerja</label><input id="pr_divisi_baru" type="text" placeholder="Ketik file daftar program kerja"></div><button type="button" onclick="addProkerDivision()">Tambahkan</button></div>` : "";
+
+    c.innerHTML=box("📋 Program Kerja OSIS ✨",`
+      <p class="muted">Kelola proker tahunan, bulanan, mingguan, dan harian berdasarkan divisi dari menu Struktur.</p>
+      ${adminMode ? `${field("📝 Nama Program Kerja","pr_nama","text","Masukkan nama program kerja")}
+      <label for="pr_kategori">🗂️ Kategori Proker</label>
+      <select id="pr_kategori"><option value="">Pilih kategori</option><option value="Tahunan">Proker Tahunan</option><option value="Bulanan">Proker Bulanan</option><option value="Mingguan">Proker Mingguan</option><option value="Harian">Proker Harian</option></select>
+      <div class="proker-date-toggle"><label for="pr_tanggal_on">📅 Tanggal Pelaksanaan</label><label class="proker-switch"><input id="pr_tanggal_on" type="checkbox" checked onchange="toggleProkerDate();toggleProkerCountdown()"><span></span></label><small>ON: pakai tanggal · OFF: tanpa tanggal</small></div>
+      <div id="pr_tanggal_wrap">${field("📅 Tanggal Pelaksanaan","pr_tanggal","date")}</div>
+      <div id="pr_countdown_wrap" class="proker-date-toggle"><label for="pr_countdown_on">⏳ Hitung Mundur</label><label class="proker-switch"><input id="pr_countdown_on" type="checkbox"><span></span></label><small>ON: tampilkan hitung mundur menuju tanggal pelaksanaan</small></div>
+      <h3>👥 Penanggung Jawab</h3>
+      <label for="pr_pj_jenis">🧑‍💼 Penanggung Jawab</label>
+      <select id="pr_pj_jenis" onchange="updateProkerPJFields()"><option value="">📌 Pilih penanggung jawab</option><option value="ketuplak">👑 Ketua Pelaksana (Ketuplak)</option><option value="koordinator">🧭 Koordinator Divisi</option><option value="pj_divisi">👥 Penanggung Jawab Divisi</option></select>
+      <div id="pr_pj_fields"></div>
+      ${area("📝 Deskripsi Program Kerja","pr_desc","Jelaskan program kerja")}
+      <label for="pr_status">📌 Status</label><select id="pr_status"><option value="Belum dimulai">⏳ Belum dimulai</option><option value="Sedang berjalan">🔄 Sedang berjalan</option><option value="Selesai">✅ Selesai</option></select>
+      <button type="button" onclick="addProker()">➕ Tambah Program</button>` : `<p class="muted">Mode lihat. Masuk melalui menu Admin untuk menambah, mengedit, atau menghapus proker.</p>`}
+      ${addDivisionUI}
+      <hr><h3>Daftar Program Kerja</h3>
+      ${divisionCards || '<p class="muted">Belum ada divisi yang tersedia dari Struktur.</p>'}
+    `);
+    toggleProkerDate();
+    toggleProkerCountdown();
+  }
+
+  if (page==="absensi") {
+    const records=db.absensi||[];
+    const members=attendanceMembers();
+    const sortedMembers=[...members].sort((a,b)=>String(a.nama||"").localeCompare(String(b.nama||""),"id",{sensitivity:"base"}));
+    const agendaOptions=(db.agenda||[]).map((a,i)=>`<option value="${i}">${esc(a.nama)} · ${esc(a.tanggal)} · ${esc(a.kategori||"-")}</option>`).join("");
+    if(window.attendanceSubpage){
+      const selected=sortedMembers.find(m=>String(m.nama).trim().toLowerCase()===String(window.attendanceSubpage).trim().toLowerCase())||{nama:window.attendanceSubpage,kelas:""};
+      const agendaRows=(db.agenda||[]).map(a=>{const r=attendanceStatusFor(a,selected);return `<tr><td>${esc(a.nama)} · ${esc(a.kategori||"-")}<br><small>${esc(a.tanggal||"-")}</small><br><small>${r.waktuKirim?`Terkirim ${esc(r.waktuKirim)}`:"Waktu tidak tercatat"}</small></td><td>${r.status==="Hadir"?1:0}</td><td>${r.status==="Izin"?1:0}</td><td>${attendanceHasLate(r)?1:0}</td><td>${r.status==="Alfa"?1:0}</td><td>${esc(attendanceReasonFor(r))}</td></tr>`;}).join("");
+      const memberDailyDates=dailyAttendanceDates();
+      const dailyRows=memberDailyDates.map(date=>{const rec=records.find(x=>x.attendanceType==="harian"&&x.tanggal===date&&String(x.nama||"").trim().toLowerCase()===String(selected.nama).trim().toLowerCase());const status=rec?.status||"Alfa";return `<tr><td>${esc(date)}<br><small>${rec?.waktuKirim?`Terkirim ${esc(rec.waktuKirim)}`:"Waktu tidak tercatat"}</small></td><td>${status==="Hadir"?1:0}</td><td>${status==="Izin"?1:0}</td><td>${status==="Alfa"?1:0}</td><td>${esc(attendanceReasonFor(rec))}</td></tr>`;}).join("");
+      c.innerHTML=box("Detail Absensi Anggota",`<button type="button" onclick="closeAttendancePerson()">← Kembali ke Rekap Absensi</button><h3>Nama: ${esc(selected.nama)}</h3><p class="muted">Kelas: ${esc(selected.kelas||"Belum diisi")}</p><h3>Rekap Agenda</h3><div class="cash-table-wrap"><table class="cash-table attendance-table attendance-detail-table"><thead><tr><th>Agenda</th><th>Hadir</th><th>Izin</th><th>Izin Telat</th><th>Alfa</th><th>Alasan</th></tr></thead><tbody>${agendaRows||'<tr><td colspan="6">Belum ada riwayat agenda.</td></tr>'}</tbody></table></div><h3>Rekap Harian</h3><div class="cash-table-wrap"><table class="cash-table attendance-table attendance-detail-table attendance-daily-table"><thead><tr><th>Tanggal</th><th>Hadir</th><th>Izin</th><th>Alfa</th><th>Alasan</th></tr></thead><tbody>${dailyRows||'<tr><td colspan="5">Belum ada riwayat harian.</td></tr>'}</tbody></table></div>`);
+    } else {
+      const history=records.length?records.map((x,i)=>item(x.nama,`${x.kelas||"Kelas belum diisi"} · ${x.attendanceType==="harian"?"Harian · Sekolah":(x.divisi||"-")} · ${x.agendaNama||x.namaKegiatan||"-"} · ${x.agendaTanggal||x.tanggal||"-"} · ${x.status}${x.waktuKirim?" · Terkirim "+x.waktuKirim:""}${x.alasan?" · Alasan: "+x.alasan:""}`,adminMode?`<button class="danger" onclick="removeRecord('absensi',${i})">Hapus</button>`:"" )).join(""):'<p class="muted">Belum ada riwayat absensi.</p>';
+      const allRows=sortedMembers.map(m=>{let hadir=0,izin=0,izinTelat=0,alfa=0;(db.agenda||[]).forEach(a=>{const r=attendanceStatusFor(a,m);if(r.status==="Hadir")hadir++;else if(r.status==="Izin")izin++;else if(r.status==="Alfa")alfa++;if(attendanceHasLate(r))izinTelat++;});dailyAttendanceDates().forEach(date=>{const r=records.find(x=>x.attendanceType==="harian"&&x.tanggal===date&&String(x.nama||"").trim().toLowerCase()===String(m.nama||"").trim().toLowerCase());if(r?.status==="Hadir")hadir++;else if(r?.status==="Izin")izin++;else if(r?.status==="Alfa"||!r)alfa++;});const encoded=encodeURIComponent(String(m.nama||""));return `<tr><td><button type="button" class="attendance-person-link" onclick="openAttendancePersonEncoded('${encoded}')">${esc(m.nama)}</button></td><td>${esc(m.kelas||"-")}</td><td>${hadir}</td><td>${izin}</td><td>${izinTelat}</td><td>${alfa}</td></tr>`;}).join("");
+      const dailyPanels=dailyAttendanceDates().map(date=>{const rows=dailyAttendanceRows(date).map(({nama,kelas,record})=>{const status=record?.status||"Alfa";return `<tr><td>${esc(nama)}</td><td>${esc(kelas)}</td><td>${status==="Hadir"?"🟢 Hadir":status==="Izin"?"🟡 Izin":"⚫ Alfa"}</td><td>${status==="Izin"?esc(record?.alasan||"-"):"-"}</td></tr>`;}).join("");return `<details class="finance-accordion"><summary>Harian · ${esc(date)}</summary><div class="cash-table-wrap"><table class="cash-table attendance-table attendance-daily-table"><thead><tr><th>Nama</th><th>Kelas</th><th>Status</th><th>Alasan</th></tr></thead><tbody>${rows}</tbody></table></div></details>`;}).join("");
+      const attendanceForm=`<h3>📝 Tambah Absensi</h3><p class="muted">Pengurus dapat mengisi absensi tanpa login Admin.</p><label for="ab_agenda">🗓️ Agenda / Pertemuan</label><select id="ab_agenda" onchange="updateAttendanceAgenda()"><option value="">Pilih agenda atau Harian</option><option value="harian">Harian · Absensi sekolah</option>${agendaOptions}</select><div id="ab_member_wrap"><label for="ab_nama">👤 Nama Anggota</label><input id="ab_nama" type="text" placeholder="Pilih agenda dahulu" disabled></div><div id="ab_divisi_wrap"></div><div id="ab_date_wrap"></div><div id="ab_status_wrap"></div><div id="ab_alasan_wrap"></div><button type="button" onclick="addAbsensi()">Simpan Absensi</button>`;
+      c.innerHTML=box("Absensi OSIS",`
+        <details class="finance-accordion" ${adminMode?'open':''}><summary>Absensi OSIS · Agenda dan Harian</summary><div style="margin-top:14px"><p class="attendance-daily-note">Pilih agenda untuk absensi kegiatan, atau pilih Harian untuk absensi pengurus yang masuk sekolah. Absensi Harian tidak memakai divisi dan hanya memiliki status Hadir atau Izin. Jika memilih Izin, wajib menyertakan alasan serta foto bukti chat. Jika anggota memperbarui Izin Telat menjadi Hadir, kedua catatan tetap dihitung pada rekap.</p>${attendanceForm}</div></details>
+        <hr><details class="finance-accordion" open><summary>Rekap Seluruh Anggota</summary><div style="margin-top:14px"><p class="muted">Tekan nama anggota untuk membuka satu halaman yang berisi Rekap Agenda dan Rekap Harian.</p><div class="cash-table-wrap"><table class="cash-table attendance-table attendance-summary-table"><thead><tr><th>Nama</th><th>Kelas</th><th>Hadir</th><th>Izin</th><th>Izin Telat</th><th>Alfa</th></tr></thead><tbody>${allRows||'<tr><td colspan="6">Belum ada data anggota di Struktur/Anggota.</td></tr>'}</tbody></table></div></div></details>
+        <hr><details class="finance-accordion"><summary>Rekap Kehadiran per Agenda</summary><div style="margin-top:14px">${(db.agenda||[]).length?(db.agenda||[]).map(a=>{const rows=members.map(m=>{const r=attendanceStatusFor(a,m);return `<tr><td>${esc(m.nama)}</td><td>${esc(r.divisi||"-")}</td><td>${r.status==="Hadir"?1:0}</td><td>${r.status==="Izin"?1:0}</td><td>${attendanceHasLate(r)?1:0}</td><td>${r.status==="Alfa"?1:0}</td><td>${esc(attendanceReasonFor(r))}</td></tr>`;}).join("");return `<details class="finance-accordion"><summary>${esc(a.nama)} · ${esc(a.kategori||"-")} · ${esc(a.tanggal)}</summary><div class="cash-table-wrap"><table class="cash-table attendance-table attendance-agenda-table"><thead><tr><th>Nama</th><th>Divisi</th><th>Hadir</th><th>Izin</th><th>Izin Telat</th><th>Alfa</th><th>Alasan</th></tr></thead><tbody>${rows}</tbody></table></div></details>`;}).join(""):'<p class="muted">Belum ada agenda.</p>'}</div></details>
+        <hr><details class="finance-accordion"><summary>Historis Absensi</summary><div style="margin-top:14px">${history}</div></details>
+      `);
+    }
+  }
+
+  if (page==="agenda") {
+    const allAgenda = db.agenda || [];
+    const activeAgendaList = allAgenda.map((x,i)=>({...x,_originalIndex:i})).filter(x=>!x.selesaiDikonfirmasi);
+    const completedAgendaList = allAgenda.filter(x=>x.selesaiDikonfirmasi);
+    const completedAgendaAdminUI = adminMode ? `<details class="finance-accordion"><summary>Agenda Sudah Dikonfirmasi Selesai (${completedAgendaList.length})</summary><div style="margin-top:14px">${completedAgendaList.length ? completedAgendaList.map(x=>`<div class="item agenda-item"><strong>${esc(x.nama||"Tanpa nama")}</strong><p><b>Kategori:</b> ${esc(x.kategori||"-")}</p><p>📆 ${esc(x.tanggal||"-")}</p><p>🕒 ${esc(x.waktu||"Waktu belum ditentukan")}</p><p>📍 ${esc(x.lokasi||"-")}</p><p>✅ <b>Dikonfirmasi selesai:</b> ${esc(x.waktuKonfirmasiSelesai||"Waktu tidak tercatat")}</p><div class="actions"><button onclick="render('absensi')">Buka Rekap Absensi</button><button class="danger" onclick="removeRecord('agenda',${allAgenda.indexOf(x)})">Hapus</button></div></div>`).join("") : '<p class="muted">Belum ada agenda yang dikonfirmasi selesai.</p>'}</div></details>` : "";
+    c.innerHTML=box("Agenda Kegiatan",`
+      ${adminMode ? `${field("📝 Nama Kegiatan","ag_nama","text","Masukkan nama kegiatan")}<label for="ag_kategori">🗂️ Kategori Kegiatan</label><select id="ag_kategori"><option value="">Pilih kategori kegiatan</option><option value="Internal">Internal</option><option value="Event">Event</option></select>${field("📆 Tanggal","ag_tgl","date")}${field("🕒 Waktu Kegiatan","ag_waktu","text","Contoh: 09.00 – Selesai")}${field("📍 Lokasi","ag_lokasi","text","Masukkan lokasi kegiatan")}${area("Keterangan","ag_ket","Tambahkan keterangan kegiatan")}<button type="button" onclick="addAgenda()">Tambah Agenda</button><hr>` : `<p class="muted">Mode lihat. Masuk melalui menu Admin untuk mengelola agenda.</p>`}
+      ${activeAgendaList.length===0?'<p class="muted">Belum ada agenda aktif.</p>':activeAgendaList.map(x=>`<div class="item agenda-item"><strong>${esc(x.nama||"Tanpa nama")}</strong><p><b>Kategori:</b> ${esc(x.kategori||"-")}</p><p>📆 ${esc(x.tanggal||"-")}</p><p>🕒 ${esc(x.waktu||"Waktu belum ditentukan")}</p><p>📍 ${esc(x.lokasi||"-")}</p><p><b>Keterangan:</b> ${esc(x.ket||"-")}</p><p>📌 <b>Informasi Notulen:</b> Notulen kegiatan tersedia di Grup WhatsApp OSIS.</p><p class="status-partial">⏳ Status: Belum dikonfirmasi selesai</p><div class="actions">${adminMode?`<button type="button" onclick="confirmAgendaFinished(${x._originalIndex})">✅ Konfirmasi Agenda Selesai</button><button class="danger" onclick="removeRecord('agenda',${x._originalIndex})">Hapus</button>`:""}<button onclick="render('absensi')">Buka Rekap Absensi</button></div></div>`).join("")}
+      ${completedAgendaAdminUI}
+    `);
+  }
+
+  if (page==="dokumentasi") {
+    const jadwalList = Array.isArray(db.piketJadwal) ? db.piketJadwal : [];
+    const activeJadwalList=jadwalList.filter(x=>!x.selesaiDikonfirmasi);
+    const completedJadwalList=jadwalList.filter(x=>x.selesaiDikonfirmasi);
+    const completedJadwalAdminUI=adminMode?`<details class="finance-accordion"><summary>Piket Sudah Dikonfirmasi Selesai (${completedJadwalList.length})</summary><div style="margin-top:14px">${completedJadwalList.length?completedJadwalList.map(x=>'<div class="item"><strong>'+esc(x.jenis||"Piket")+(x.sesi?' · '+esc(x.sesi):'')+'</strong><p>📆 '+esc(x.tanggal||'-')+'</p><p>✅ Dikonfirmasi selesai: '+esc(x.waktuKonfirmasiSelesai||'Waktu tidak tercatat')+'</p>'+(x.fotoBuktiSelesai?'<button type="button" class="piket-proof-btn" onclick="showPiketProof(\''+encodeURIComponent(x.fotoBuktiSelesai)+'\')">👁️ Lihat Foto Bukti Selesai</button>':'<p class="muted">Foto bukti tidak tersedia.</p>')+'</div>').join(''):'<p class="muted">Belum ada piket yang dikonfirmasi selesai.</p>'}</div></details>`:"";
+    const scheduleOptions=activeJadwalList.map(x=>`<option value="${esc(x.id)}">${esc(x.jenis)} · ${esc(x.tanggal)}${x.sesi?" · "+esc(x.sesi):""}</option>`).join("");
+    const isAmalType=j=>isAmalPiketType(j.jenis);
+    const assignedNames=j=>j.jenis==="Piket Tangga"?[...(j.petugas1||[]),...(j.petugas2||[])]:[...(j.petugas||[])];
+    const memberNames=getOsisMembers();
+    if(window.piketSubpage){
+      const selected=memberNames.find(m=>String(m.nama||"").trim().toLowerCase()===String(window.piketSubpage).trim().toLowerCase())||{nama:window.piketSubpage,kelas:""};
+      const detailTypes=["Piket Tangga","Piket MBG","Amal Jumat","Amal Ta'ziah","Piket Ruangan OSIS"];
+      const detailRows=detailTypes.map(type=>{
+        const jobs=jadwalList.filter(j=>j.jenis===type&&(j.jenis==="Piket Tangga"?[...(j.petugas1||[]),...(j.petugas2||[])]:[...(j.petugas||[])]).some(n=>String(n).toLowerCase()===String(selected.nama).toLowerCase()));
+        const rows=jobs.map(j=>{
+          const a=(db.absensiPiket||[]).find(z=>z.jadwalId===j.id&&String(z.nama||"").toLowerCase()===String(selected.nama).toLowerCase());
+          const st=a?.status||"Alfa";
+          const events=a?.riwayat?.length?a.riwayat:[...(a?[{status:st,waktu:a.waktu,alasan:a.alasan,foto:a.foto}]:[])];
+          const label=events.length?events.slice().reverse().map((h,hi)=>`${piketStatusIcon(h.status,type)} <b>${esc(piketShownStatus(h.status,type)||"Status")}</b>${h.foto?` <button type="button" class="piket-proof-btn" title="Lihat bukti ${esc(h.status)} · ${esc(h.waktu||"")}" onclick="showPiketProof('${encodeURIComponent(h.foto)}')">👁️</button>`:""}${h.fotoKonfirmasiKoordinator?` <button type="button" class="piket-proof-btn" title="Bukti chat koordinator" onclick="showPiketProof('${encodeURIComponent(h.fotoKonfirmasiKoordinator)}')">👁️ Koordinator</button>`:""}${h.fotoKonfirmasiCadangan?` <button type="button" class="piket-proof-btn" title="Bukti chat petugas cadangan" onclick="showPiketProof('${encodeURIComponent(h.fotoKonfirmasiCadangan)}')">👁️ Cadangan</button>`:""}${!h.fotoKonfirmasiKoordinator&&!h.fotoKonfirmasiCadangan&&h.fotoKonfirmasi?` <button type="button" class="piket-proof-btn" title="Lihat bukti chat konfirmasi" onclick="showPiketProof('${encodeURIComponent(h.fotoKonfirmasi)}')">👁️ Chat</button>`:""}<br><small>Waktu dikirim: ${esc(h.waktu||"Waktu tidak tercatat")}</small>${h.alasan?`<br><small>Alasan: ${esc(h.alasan)}</small>`:""}`).join('<div class="piket-history-separator"></div>'):"⚫ Alfa";
+          return `<tr><td>${esc(j.tanggal||"-")}</td><td>${esc(j.sesi||"-")}</td>${type==="Piket Tangga"?`<td>${esc(a?.lokasi||j.lokasi1||"-")}</td>`:""}<td>${label}</td><td>${esc(a?.waktu||"-")}</td><td>${esc(a?.alasan||"-")}</td></tr>`;
+        }).join("");
+        return `<h3>${esc(type)}</h3><div class="cash-table-wrap"><table class="cash-table piket-history-table"><thead><tr><th>Tanggal</th><th>Waktu/Sesi</th>${type==="Piket Tangga"?"<th>Lokasi</th>":""}<th>Status / Riwayat & Bukti</th><th>Waktu Pengisian</th><th>Alasan</th></tr></thead><tbody>${rows||`<tr><td colspan="${type==="Piket Tangga"?6:5}">Belum ada jadwal/riwayat.</td></tr>`}</tbody></table></div>`;
+      }).join("");
+      c.innerHTML=box("Detail Rekap Piket Anggota",`<button type="button" class="secondary" onclick="closePiketPerson()">← Kembali ke Rekap Piket</button><div class="piket-recap-detail"><h2>${esc(selected.nama)}</h2><p class="muted">Kelas: ${esc(selected.kelas||"Belum diisi")}</p><div class="piket-status-legend"><span>🟢 Hadir</span><span>🟡 Izin</span><span>🟠 Izin Telat</span><span>⚫ Alfa</span></div>${detailRows}</div>`);
+      return;
+    }
+    const countFor=(name,type,status)=> (db.absensiPiket||[]).filter(a=>String(a.nama||"").toLowerCase()===String(name).toLowerCase()&&a.jenis===type).reduce((total,a)=>{const events=Array.isArray(a.riwayat)&&a.riwayat.length?a.riwayat:[a];return total+events.filter(h=>h.status===status).length;},0);
+    const alphaFor=(name,type)=>(db.piketJadwal||[]).filter(j=>j.jenis===type&&assignedNames(j).some(n=>String(n).toLowerCase()===String(name).toLowerCase())&&!(db.absensiPiket||[]).some(a=>a.jadwalId===j.id&&String(a.nama).toLowerCase()===String(name).toLowerCase())).length;
+    const types=["Piket Tangga","Piket MBG","Amal Jumat","Amal Ta'ziah","Piket Ruangan OSIS"];
+    const memberDetail=(m)=>types.map(type=>{
+      const recs=(db.absensiPiket||[]).filter(a=>String(a.nama||"").toLowerCase()===String(m.nama).toLowerCase()&&a.jenis===type);
+      const jobs=(db.piketJadwal||[]).filter(j=>j.jenis===type&&assignedNames(j).some(n=>String(n).toLowerCase()===String(m.nama).toLowerCase()));
+      const rows=jobs.map(j=>{
+        const a=recs.find(z=>z.jadwalId===j.id);
+        const status=a?.status||"Alfa";
+        const location=type==="Piket Tangga"?(a?.lokasi||j.lokasi1||"-"):"-";
+        const events=a?.riwayat?.length?a.riwayat:[...(a?[{status,waktu:a.waktu,foto:a.foto,alasan:a.alasan}]:[])];
+        const statusHistory=events.slice().reverse().map(h=>`${piketStatusIcon(h.status,type)} ${esc(piketShownStatus(h.status,type)||"Status")}${h.foto?` <button type="button" class="piket-proof-btn" title="Lihat bukti ${esc(h.status)} · ${esc(h.waktu||"")}" onclick="showPiketProof('${encodeURIComponent(h.foto)}')">👁️</button>`:""}${h.fotoKonfirmasiKoordinator?` <button type="button" class="piket-proof-btn" title="Bukti chat koordinator" onclick="showPiketProof('${encodeURIComponent(h.fotoKonfirmasiKoordinator)}')">👁️ Koordinator</button>`:""}${h.fotoKonfirmasiCadangan?` <button type="button" class="piket-proof-btn" title="Bukti chat petugas cadangan" onclick="showPiketProof('${encodeURIComponent(h.fotoKonfirmasiCadangan)}')">👁️ Cadangan</button>`:""}${!h.fotoKonfirmasiKoordinator&&!h.fotoKonfirmasiCadangan&&h.fotoKonfirmasi?` <button type="button" class="piket-proof-btn" title="Lihat bukti chat konfirmasi" onclick="showPiketProof('${encodeURIComponent(h.fotoKonfirmasi)}')">👁️ Chat</button>`:""}<br><small>${esc(h.waktu||"Waktu tidak tercatat")}</small>`).join('<div class="piket-history-separator"></div>')||"⚫ Alfa";
+        return `<tr><td>${esc(j.sesi||"-")}</td><td>${esc(j.tanggal||"-")}</td>${type==="Piket Tangga"?`<td>${esc(location)}</td>`:""}<td>${statusHistory}</td><td>${esc(a?.waktu||"-")}</td><td>${esc(a?.alasan||"-")}</td></tr>`;
+      }).join("");
+      return `<h4>${esc(type)}</h4><div class="cash-table-wrap"><table class="cash-table piket-history-table"><thead><tr><th>Waktu/Sesi</th><th>Tanggal</th>${type==="Piket Tangga"?"<th>Lokasi</th>":""}<th>Status / Riwayat & Bukti</th><th>Waktu Pengisian</th><th>Alasan</th></tr></thead><tbody>${rows||`<tr><td colspan="${type==="Piket Tangga"?6:5}">Belum ada jadwal/absensi.</td></tr>`}</tbody></table></div>`;
+    }).join("");
+    const memberRecap=memberNames.length?`<div class="cash-table-wrap piket-recap-wrap"><table class="cash-table piket-recap-table"><thead><tr><th>Nama Anggota</th>${types.map(t=>`<th>${esc(t)}</th>`).join("")}</tr></thead><tbody>${memberNames.map((m)=>`<tr><td><button type="button" class="piket-member-link" onclick="openPiketPerson('${encodeURIComponent(m.nama)}')">${esc(m.nama)}</button><br><small>${esc(m.kelas||"-")}</small></td>${types.map(t=>`<td><div class="piket-recap-counts"><span>🟢 <b>${countFor(m.nama,t,"Hadir")}</b></span><span>🟡 <b>${countFor(m.nama,t,"Izin")}</b></span>${t==="Piket MBG"?"":`<span>🟠 <b>${countFor(m.nama,t,"Izin Telat")}</b></span>`}<span>⚫ <b>${alphaFor(m.nama,t)}</b></span></div></td>`).join("")}</tr>`).join("")}</tbody></table></div>`:"<p class='muted'>Belum ada nama anggota di Struktur/Anggota.</p>";
+    const jadwalCards=activeJadwalList.length?activeJadwalList.map((x,i)=>{
+      const isAmal=isAmalType(x);
+      const mainNames=assignedNames(x);
+      const allNames=[...mainNames,...(x.cadangan||[])];
+      const attendance=(db.absensiPiket||[]).filter(a=>a.jadwalId===x.id);
+      const replacementMap=new Map(attendance.filter(a=>a.pengganti).map(a=>[String(a.pengganti).toLowerCase(),a.nama]));
+      const rows=allNames.map(n=>{
+        const a=attendance.find(z=>String(z.nama).toLowerCase()===String(n).toLowerCase());
+        const replacedBy=replacementMap.get(String(n).toLowerCase());
+        const isBackup=(x.cadangan||[]).some(z=>String(z).toLowerCase()===String(n).toLowerCase());
+        let statusText,cls;
+        if(a){const shown=piketShownStatus(a.status,x.jenis);statusText=`${piketStatusIcon(a.status,x.jenis)} ${shown||"Alfa"}`;cls=shown==="Hadir"?"piket-present":shown==="Izin"?"piket-absent":shown==="Izin Telat"?"piket-late":"piket-alpha";}
+        else if(isBackup){statusText="⚫ Alfa · Cadangan";cls="piket-backup";}
+        else{statusText="⚫ Alfa";cls=isBackup?"piket-backup":"piket-alpha";}
+        if(replacedBy&&isBackup){cls="piket-present";}
+        const history=a?.riwayat?.length?`<div class="piket-history"><small><b>Riwayat perubahan status (terbaru di atas):</b></small>${a.riwayat.slice().reverse().map((h,hi)=>{const icon=piketStatusIcon(h.status,x.jenis);const eye=h.foto?` <button type="button" class="piket-proof-btn" title="Lihat bukti ${esc(h.status)} · ${esc(h.waktu||"")}" onclick="showPiketProof('${encodeURIComponent(h.foto)}')">👁️</button>`:"";return `<small class="piket-history-entry${hi===0?" latest":""}">${hi+1}. ${icon} <b>${esc(piketShownStatus(h.status,x.jenis)||"Status")}</b> · ${esc(h.waktu||"Waktu tidak tercatat")}${eye}${h.alasan?`<br><span>Alasan: ${esc(h.alasan)}</span>`:""}</small>`;}).join("")}</div>`:"";
+        return `<tr><td class="${cls}">${esc(n)}${isBackup?" · Cadangan":""}${isBackup&&replacedBy?`<br><small>Pengganti untuk ${esc(replacedBy)}</small>`:""}</td><td>${statusText}${a?.alasan?`<br><small>Alasan: ${esc(a.alasan)}</small>`:""}${a?.pengganti?`<br><small>Pengganti: ${esc(a.pengganti)}</small>`:""}${a?.fotoKonfirmasiKoordinator?`<br><small>📎 Bukti chat koordinator: <button type="button" class="piket-proof-btn" onclick="showPiketProof('${encodeURIComponent(a.fotoKonfirmasiKoordinator)}')">👁️ Lihat foto</button></small>`:""}${a?.fotoKonfirmasiCadangan?`<br><small>📎 Bukti chat petugas cadangan: <button type="button" class="piket-proof-btn" onclick="showPiketProof('${encodeURIComponent(a.fotoKonfirmasiCadangan)}')">👁️ Lihat foto</button></small>`:""}${!a?.fotoKonfirmasiKoordinator&&!a?.fotoKonfirmasiCadangan&&a?.fotoKonfirmasi?`<br><small>📎 Bukti chat konfirmasi: <button type="button" class="piket-proof-btn" onclick="showPiketProof('${encodeURIComponent(a.fotoKonfirmasi)}')">👁️ Lihat foto</button></small>`:""}${history}</td><td>${esc(a?.waktu||"-")}</td></tr>`;
+      }).join("");
+      const nameColor=(name,isBackup=false)=>{const a=attendance.find(z=>String(z.nama||"").toLowerCase()===String(name).toLowerCase());const replaced=attendance.some(z=>String(z.pengganti||"").toLowerCase()===String(name).toLowerCase());const shown=piketShownStatus(a?.status,x.jenis);const cls=shown==="Hadir"?"piket-present":shown==="Izin"?"piket-absent":shown==="Izin Telat"?"piket-late":isBackup?(replaced?"piket-present":"piket-backup"):"piket-alpha";const suffix=shown==="Hadir"?" (sudah menjalankan tugasnya)":shown==="Izin Telat"?" (izin telat)":shown==="Izin"?` (izin: ${a.alasan||"tanpa keterangan"})`:"";return `<span class="${cls}">${esc(name)}${esc(suffix)}</span>`;};
+      const group=x.jenis==="Piket Tangga"?`<p><b>${esc(x.lokasi1||"Lokasi 1")}</b></p><ul>${(x.petugas1||[]).map(n=>`<li>${nameColor(n)}</li>`).join("")}</ul><p><b>${esc(x.lokasi2||"Lokasi 2")}</b></p><ul>${(x.petugas2||[]).map(n=>`<li>${nameColor(n)}</li>`).join("")}</ul>`:`<p><b>${isAmal?"Petugas utama":"Petugas"}:</b></p><ul>${(x.petugas||[]).map(n=>`<li>${nameColor(n)}</li>`).join("")}</ul>${isAmal?`<p><b>Petugas cadangan:</b></p><ul>${(x.cadangan||[]).map(n=>`<li>${nameColor(n,true)}</li>`).join("")}</ul>`:""}`;
+      return `<div class="item"><strong>${esc(x.jenis)}${x.sesi?" · "+esc(x.sesi):""}</strong><p>📆 ${esc(x.tanggal)}</p>${group}${x.keterangan?`<p><b>Keterangan:</b> ${esc(x.keterangan)}</p>`:""}<details class="finance-accordion"><summary>Historis Piket (${allNames.length})</summary><div class="cash-table-wrap"><table class="cash-table piket-history-table"><thead><tr><th>Nama</th><th>Status & Bukti</th><th>Waktu Terakhir</th></tr></thead><tbody>${rows||'<tr><td colspan="3">Belum ada petugas.</td></tr>'}</tbody></table></div></details>${!adminMode?`<div class="piket-completion-box"><b>Konfirmasi ${esc(x.jenis)} sudah selesai</b><label for="${piketCompletionInputId(x.id)}">📸 Foto bukti bahwa ${esc(x.jenis)} sudah selesai (opsional)</label><input id="${piketCompletionInputId(x.id)}" type="file" accept="image/*"><small class="muted">Foto boleh dikosongkan. Kamu tetap bisa mengirim konfirmasi selesai.</small><button type="button" class="piket-completion-send" onclick="confirmPiketFinished('${encodeURIComponent(x.id)}')">Kirim</button></div>`:""}${adminMode?`<div class="actions"><button class="danger" onclick="removeRecord('piketJadwal',${i})">Hapus Jadwal</button></div>`:""}</div>`;
+    }).join(""):"<p class='muted'>Belum ada jadwal piket yang dibuat Admin.</p>";
+    c.innerHTML=box("Jadwal dan Absensi Piket OSIS",`
+      <p class="muted">Nama petugas mengikuti Struktur/Anggota. Waktu setiap pengisian dan riwayat perubahan status disimpan.</p>
+      ${adminMode?`<h3>🗓️ Tambah Jadwal Piket</h3><label for="pj_jenis">🧹 Jenis Piket</label><select id="pj_jenis" onchange="updatePiketForm()"><option value="">Pilih jenis piket</option><option>Piket Tangga</option><option>Piket MBG</option><option>Amal Jumat</option><option>Amal Ta'ziah</option><option>Piket Ruangan OSIS</option></select><label for="pj_tanggal">📅 Tanggal</label><input id="pj_tanggal" type="date"><div id="pj_sesi_wrap"><label for="pj_sesi">🕒 Waktu / Sesi</label><select id="pj_sesi"><option>Pagi</option><option>Siang</option></select></div><div id="pj_tangga_fields" style="display:none"><h4>📍 Lokasi 1</h4>${field("📍 Lokasi 1","pj_lokasi1","text","Contoh: Tangga AKL")}<label>👥 Nama Petugas Lokasi 1</label>${piketMultiNameField("pj_petugas1","Ketik nama, contoh: sya") }<h4>📍 Lokasi 2</h4>${field("📍 Lokasi 2","pj_lokasi2","text","Contoh: Tangga meja piket")}<label>👥 Nama Petugas Lokasi 2</label>${piketMultiNameField("pj_petugas2","Ketik nama, contoh: sya") }</div><div id="pj_common_petugas"><label id="pj_petugas_label">👥 Nama Petugas</label>${piketMultiNameField("pj_petugas","Ketik nama petugas, contoh: sya","Ketik beberapa huruf untuk melihat saran nama. Pilih nama, lalu ketik lagi untuk menambahkan petugas lain.") }</div><div id="pj_cadangan_wrap" style="display:none"><label>👥 Nama Petugas Cadangan</label>${piketMultiNameField("pj_cadangan","Ketik nama petugas cadangan") }</div>${area("📝 Keterangan / Instruksi","pj_keterangan","Masukkan instruksi piket")}<button type="button" onclick="addPiketJadwal()">➕ Tambah Jadwal Piket</button><hr>`:""}
+      <h3>📝 Absensi Piket 📸</h3>
+      ${activeJadwalList.length?`<label for="pa_jadwal">📋 Pilih Jadwal Piket</label><select id="pa_jadwal" onchange="updatePiketAttendanceNames()"><option value="">Pilih jadwal</option>${scheduleOptions}</select><label for="pa_nama">👤 Nama Petugas (sesuai jadwal)</label><select id="pa_nama" onchange="updatePiketReplacementOptions()"><option value="">Pilih jadwal terlebih dahulu</option></select><div id="pa_lokasi_tangga"></div><label for="pa_status">📌 Status Kehadiran</label><select id="pa_status" onchange="updatePiketStatusFields()"><option value="Hadir">Hadir</option><option value="Izin">Izin</option></select><div id="pa_alasan_wrap" style="display:none">${area("📝 Alasan Izin / Izin Telat","pa_alasan","Masukkan alasan")}</div><div id="pa_replacement_wrap" style="display:none"><label for="pa_pengganti">👥 Pilih petugas cadangan pengganti</label><select id="pa_pengganti"><option value="">Pilih cadangan</option></select><div class="piket-confirm-box"><label><input id="pa_confirm_coordinator" type="checkbox"> <span>✅ Saya sudah konfirmasi kepada koordinator / penanggung jawab rohani.</span></label><div class="piket-confirm-proof"><label for="pa_foto_koordinator">📸 Foto bukti chat konfirmasi kepada koordinator (wajib)</label><input id="pa_foto_koordinator" type="file" accept="image/*"></div><label><input id="pa_confirm_backup" type="checkbox"> <span>✅ Saya sudah konfirmasi kepada petugas cadangan untuk menggantikan saya.</span></label><div class="piket-confirm-proof"><label for="pa_foto_cadangan">📸 Foto bukti chat konfirmasi kepada petugas cadangan (wajib)</label><input id="pa_foto_cadangan" type="file" accept="image/*"></div></div><p class="muted">Centang kedua kotak dan unggah masing-masing foto bukti chat. Kedua foto wajib untuk pengajuan izin Amal Jumat dan Amal Ta’ziah.</p></div><div id="pa_foto_wrap"><label for="pa_foto">📸 Foto Bukti Kehadiran (wajib)</label><input id="pa_foto" type="file" accept="image/*"></div><p class="muted">Waktu pengisian dicatat otomatis. Izin Telat tersedia untuk semua jenis piket selain Piket MBG. Piket MBG hanya menggunakan Hadir, Izin, dan Alfa. Foto bukti wajib untuk status Hadir; setiap pembaruan menyimpan foto dan riwayatnya.</p><button type="button" onclick="addPiketAbsensi()">Simpan / Perbarui Absensi Piket</button>`:`<p class="muted">Absensi tersedia setelah Admin membuat jadwal piket.</p>`}
+      <hr><h3>Daftar Jadwal dan Historis Piket</h3>${jadwalCards}
+      <hr><h3>Rekap Piket Seluruh Anggota</h3><div class="piket-status-legend"><span>🟢 Hadir</span><span>🟡 Izin</span><span>🟠 Izin Telat</span><span>⚫ Alfa</span></div><p class="muted">Tekan nama anggota untuk membuka halaman detail rekap piket.</p>${memberRecap}
+      ${completedJadwalAdminUI}
+    `);
+  }
+  if (page==="sosmed") {
+    c.innerHTML=box("Media Sosial OSIS",`
+      <p>Ikuti informasi dan dokumentasi kegiatan OSIS melalui akun berikut.</p>
+      <div class="item">
+        <strong>Instagram</strong>
+        <p>@osissmkdewantoro</p>
+        <a href="https://www.instagram.com/osissmkdewantoro?cnvx=cmp0bWRhMDMyZzN5" target="_blank" rel="noopener">Buka Instagram</a>
+      </div>
+      <div class="item">
+        <strong>TikTok</strong>
+        <p>@osis_dewata</p>
+        <a href="https://www.tiktok.com/@osis_dewata?_r=1&_t=ZS-9C9NT9fP7xp" target="_blank" rel="noopener">Buka TikTok</a>
+      </div>
+    `);
+  }
+}
+document.addEventListener("DOMContentLoaded", () => { initializeSupabaseSync(); });
+</script>
+</body>
+</html>

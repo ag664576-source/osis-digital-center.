@@ -1,13 +1,16 @@
 {
-  "name": "OSIS Digital Center",
-  "short_name": "OSIS Center",
-  "description": "Pusat administrasi dan informasi OSIS SMK Ki Hajar Dewantoro periode 2026–2027.",
-  "version": "1.0.0",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "orientation": "any",
-  "lang": "id",
-  "theme_color": "#176b3a",
-  "background_color": "#f2f6f2"
+  "expo": {
+    "name": "OSIS Digital Center",
+    "slug": "osis-digital-center",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "platforms": [
+      "android"
+    ],
+    "android": {
+      "package": "com.ag664576source.osisdigitalcenter",
+      "versionCode": 1
+    }
+  }
 }
